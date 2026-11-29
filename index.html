@@ -325,7 +325,7 @@ const VIEWS = {
   home: () => `<section class="hero"><div><p class="eyebrow">Dimaag Dada</p><h1>A puzzle for <em>every curious mind.</em></h1>
       <p class="lead">Meet Dimaag Dada, Anna and Chiklu. Puzzles, stories and games that make you stop, think and say “aha!”. Free, for kids, teens and grown-ups.</p>
       <a class="btn" href="#daily">Try today's puzzle</a><a class="btn ghost" href="${YT}" rel="noopener">Watch on YouTube</a>
-      <ul class="stats"><li><b>1</b> new video every day</li><li><b>6</b> free games</li><li><b>192</b> puzzles in the book</li></ul></div>
+      <ul class="stats"><li><b>1</b> new video every day</li><li><b>6</b> free games</li><li><b>289</b> pages in the book</li></ul></div>
     <figure class="hf"><div class="hchips" aria-label="Dada's adventures"><a class="hc hc1" href="#daily"><span>Logic puzzles</span><i>Clues, shapes and aha! moments</i></a><a class="hc hc2" href="#snakes"><span>Maths</span><i>Snakes, ladders and sums</i></a><a class="hc hc3" href="#jigsaw"><span>Jigsaws</span><i>A free online jigsaw</i></a><a class="hc hc4" href="#comics"><span>Stories</span><i>Dada's tales in pictures</i></a><a class="hc hc5" href="#chess"><span>Chess</span><i>Learn and play with Dada</i></a></div><img src="img/hero.webp" alt="Dimaag Dada, Anna and Chiklu, all three in round black glasses" width="1005" height="698"><figcaption>“Wait! Think first, then speak.”</figcaption></figure></section>
     <section class="sec"><h2>Today's puzzle</h2>${puzzleCard(0)}<p><a href="#daily">More puzzles →</a></p></section>
     <section class="sec"><h2>Pick your adventure</h2><div class="grid">${TILES.map(gtile).join("")}</div><p class="note">The games are on the <a href="#play">Play</a> page.</p></section>
@@ -698,7 +698,7 @@ function openCart(note){
   else {
     h += keys.map((k) => '<div class="line"><div style="display:flex;gap:10px;align-items:center;min-width:0"><img src="' + DDBOOK.thumb(k) + '" alt="" width="44" height="58" style="width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><span style="min-width:0"><b>' + eh(cat[k].name) + "</b><small>" + eh(cat[k].sub) + '</small></span></div><div><b>' + rs(cat[k].price) + (cat[k].dodo ? ' <small style="font-weight:600;opacity:.8">+ tax</small>' : '') + '</b> <button class="ib" style="color:var(--ink);border-color:var(--line);width:30px;height:30px;font-size:15px" type="button" data-drop="' + k + '" aria-label="Remove ' + eh(cat[k].name) + '">×</button></div></div>').join("");
     const onSite = dodoKeys.reduce((a, k) => a + cat[k].price, 0);
-    h += '<div class="tot"><span>Estimated total</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 10px">Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.</p>';
+    h += '<div class="tot"><span>Estimated total</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 10px">Plus tax. The final amount is shown on the secure Dodo Payments page.</p>';
     if (dodoKeys.length) h += '<div class="row2" style="margin-top:12px"><button class="btn" type="button" id="ctpay">' + (tok() ? "Checkout" : "Log in to checkout") + '</button></div><p class="note" style="margin:8px 0 0">Secure payment by Dodo Payments.</p>';
     h += '<div class="err" id="cterr" role="alert">' + eh(note || "") + "</div>";
   }
