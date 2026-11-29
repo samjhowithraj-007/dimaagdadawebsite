@@ -224,7 +224,7 @@ dialog.dd .line>div:last-child{white-space:nowrap;flex:none}
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=5"></script>
+<script src="books.js?v=6"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -330,7 +330,7 @@ const VIEWS = {
     <section class="sec"><h2>Today's puzzle</h2>${puzzleCard(0)}<p><a href="#daily">More puzzles →</a></p></section>
     <section class="sec"><h2>Pick your adventure</h2><div class="grid">${TILES.map(gtile).join("")}</div><p class="note">The games are on the <a href="#play">Play</a> page.</p></section>
     <section class="sec two"><div class="card"><p class="eyebrow">New every day</p><h3>Puzzle archive</h3><p>Every puzzle video, one tap away. Think first, then watch Dada's trick.</p><a class="btn" href="#archive">Open the archive</a></div>
-      <div class="card"><p class="eyebrow">For exam practice</p><h3>Reasoning Samjho</h3><p>Our puzzle book: 192 puzzles that train you for school quizzes, interviews and competitive exams.</p><a class="btn" href="#books">About the book</a></div></section>
+      <div class="card"><p class="eyebrow">For exam practice</p><h3>Logical Reasoning Made Simple</h3><p>A practical guide to solving reasoning puzzles, with 3 mock tests and worked answers. Good practice for school quizzes, interviews and competitive exams.</p><a class="btn" href="#books">About the book</a></div></section>
     <section class="sec"><h2>Never miss a puzzle</h2><p>Follow Dada where you like. WhatsApp and Telegram get the same channel updates.</p><ul class="soc">${socialHtml()}</ul><a class="btn ghost" href="#community">All channels</a></section>${signup("Get a note when a new Dada book or game is ready")}`,
 
   daily: () => `<h1>Daily puzzle</h1><p class="lead">One original puzzle a day. Think first, then peek.</p>${puzzleCard(dayOff)}
@@ -391,9 +391,10 @@ function render(){
   let r = (location.hash || "#home").slice(1).split("?")[0], slug = null;
   if (r === "channels" || r === "club") r = "community";
   if (r.indexOf("book/") === 0) { slug = r.slice(5); r = "book"; }
+  if (slug === "reasoning-samjho") { location.replace("#book/logical-reasoning-made-simple"); return; }   // old name of the book
   if (!VIEWS[r]) r = "home";
   app.innerHTML = VIEWS[r](slug);
-  document.title = r === "book" ? "Reasoning Samjho \u00B7 Books \u00B7 Dimaag Dada" : TITLES[r];
+  document.title = r === "book" ? "Logical Reasoning Made Simple \u00B7 Books \u00B7 Dimaag Dada" : TITLES[r];
   document.body.classList.toggle("bk-sticky-on", r === "book" && !!document.querySelector(".bk-sticky"));
   document.getElementById("tabs").innerHTML = NAV.map(([k, n]) => `<a href="#${k}"${(k === r || (k === "books" && r === "book") || (k === "play" && ["scenes","snakes","ludo","chess","comics","jigsaw"].includes(r))) ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   window.scrollTo(0, 0);
@@ -430,7 +431,7 @@ document.getElementById("theme").addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("dd-theme", next); } catch (e) {}
 });
-// Reasoning Samjho is sold through Dodo Payments only (checkout on this site). Rs299 + tax (5% GST at Dodo checkout), no launch code from 1 Dec.
+// Logical Reasoning Made Simple is sold through Dodo Payments only (checkout on this site). Rs299 + tax (5% GST at Dodo checkout), no launch code from 1 Dec.
 const BOOKP = { price: 299 };
 // ---------- Dimaag Dada jigsaw (5 Nov 2026): drag pieces from the tray; a piece clicks in when it is in the right place ----------
 const JIGSAW = { img: "img/jigsaw/mystery-house.webp", w: 1533, h: 1050, title: "Dimaag Dada's Mystery House",
@@ -579,7 +580,7 @@ const DADA = {
     [["puzzle","puzzles","riddle","daily","today","brain","today's"], () => { DADA.last = pick(0); return { text: "<b>Today's puzzle:</b> " + DADA.last.q + '<br><a href="#daily">Open the daily puzzle page</a>', chips: ["Hint", "Show the answer", "Another puzzle"] }; }],
     [["video","videos","watch","youtube","short","shorts","archive","story","stories","long"], () => ({ text: 'Every puzzle video is in the <a href="#archive">archive</a>, and the cartoon adventures are in <a href="#stories">Stories</a>. Or go straight to <a href="' + YT + '" rel="noopener">YouTube</a>.', chips: ["Join channels"] })],
     [["game","games","play","ludo","chess","jigsaw","puzzle game","snakes","comic","comics","world","shop"], () => ({ text: 'Play the <a href="#jigsaw">free jigsaw</a> or see everything on the <a href="#play">Play</a> page: snakes and sums, ludo, chess and comics. Books and the Dada Club are in the <a href="#shop">Shop</a>.', chips: ["Today's puzzle"] })],
-    [["book","books","reasoning","buy","selection"], () => ({ text: 'The puzzle book is <b>Reasoning Samjho: Puzzle se Selection tak</b>, with 192 puzzles. See <a href="#books">Books</a>.', chips: ["Join channels"] })],
+    [["book","books","reasoning","logical","buy"], () => ({ text: 'The puzzle book is <b>Logical Reasoning Made Simple</b>: a practical guide to solving reasoning puzzles, with 3 mock tests. <a href="#book/logical-reasoning-made-simple">See inside and buy</a>.', chips: ["Join channels"] })],
     [["club","plan","plans","membership","subscription","price","prices"], () => ({ text: 'The <b>Dada Club</b> has plans from ₹99 a month (test-mode sample prices): more jigsaws and games, new scenes every month, and a family plan. See the <a href="#community">Community page</a> to compare and join. The free plan keeps 3 scenes and the daily puzzle.' })],
     [["whatsapp","telegram","channel","channels","join","follow","instagram","facebook","insta"], () => ({ text: 'Follow Dada on <a href="' + YT + '" rel="noopener">YouTube</a>, Instagram and Facebook. WhatsApp and Telegram work as a pair: all links and QR codes are on the <a href="#community">Community page</a>.' })],
     [["install","app","download","phone"], () => ({ text: 'Tap the <b>Install app</b> button at the top of the page. It adds Dimaag Dada to your home screen and works offline.' })],
@@ -655,7 +656,7 @@ const setEnt = (e) => L.set("ent", { club: !!(e && e.club), own: (e && e.own) ||
 const signOutLocal = () => { L.set("tok", null); L.set("email", null); setEnt(null); };
 const rs = (n) => "₹" + n;
 const CAT = () => ({
-  reasoning: { name: "Reasoning Samjho: Puzzle se Selection tak", sub: "English, PDF + EPUB", price: BOOKP.price, dodo: true },
+  reasoning: { name: "Logical Reasoning Made Simple", sub: "English, PDF + EPUB", price: BOOKP.price, dodo: true },
   pack: { name: "Club scene pack", sub: "5 jigsaws, digital", price: 59, dodo: true }
 });
 const baseCart = () => L.get("cart", []).filter((k) => k === "pack"), xCart = () => L.get("cartx", []).filter((k) => k === "reasoning");

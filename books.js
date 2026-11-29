@@ -4,23 +4,25 @@
 const eh = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const R = (n) => "₹" + n;
 
-const PAGES = [1, 2, 3, 4].map((n) => ({ src: "img/books/reasoning-samjho/page-" + n + ".webp", alt: ["Chapter 1 title page: Seating Arrangement, with Dimaag Dada", "Dada's class story page from the free chapter", "Sneak peek of the rest of Chapter 1", "End of the free chapter with Dimaag Dada waving"][n - 1],
-  cap: ["Chapter opener", "Dada's class story", "A look at what is inside", "Get the full book"][n - 1] }));
+const IMG = "img/books/logical-reasoning-made-simple/";
+const PAGES = [1, 2, 3, 4].map((n) => ({ src: IMG + "page-" + n + ".webp",
+  alt: ["Title page of Logical Reasoning Made Simple, with Dimaag Dada", "Contents page listing the chapters", "A worked puzzle: five friends on a bench, with the solution, Dada's shortcut and the trap", "Chapter 8 opener: Analogy and Odd One Out"][n - 1],
+  cap: ["Title page", "Contents", "A worked puzzle", "A chapter opener"][n - 1] }));
 
 const BOOKS = [
-  { slug: "reasoning-samjho", id: "reasoning", status: "sale", title: "Reasoning Samjho", sub: "Puzzle se Selection tak", cover: "img/puzzles-cover-en.jpg",
-    lead: "192 original reasoning puzzles with 3 mock tests, taught by Dimaag Dada: draw it, place the surest clue first, and let the paper think for you.",
-    more: ["Good practice for school quizzes, interviews, competitive exams and placement tests. Every worked puzzle shows the method, a diagram, the step-by-step solution, Dada's shortcut and the trap most people fall into.",
-      "Each chapter ends with practice sets and a boss puzzle, and the worked answers are at the back. Three timed mock tests, a study plan and an exam-wise index finish the book."],
-    pills: [["a", "English edition"], ["s", "PDF + EPUB"], ["p", "289 pages"], ["p", "Free Chapter 1"]],
-    stats: [["289", "pages"], ["192", "original puzzles"], ["16", "chapters"], ["3", "mock tests"]],
-    why: [["Every answer checked", "A program tried every possibility for the puzzles; the word-based items were reviewed by hand."], ["One method", "Draw it, place the surest clue first, check the traps. The same steps work on every puzzle."], ["Dada's shortcuts", "Each worked puzzle has the long way and the fast way, plus the trap to watch for."], ["Try it free", "Read the whole of Chapter 1's opening pages before you buy."]],
+  { slug: "logical-reasoning-made-simple", id: "reasoning", status: "sale", title: "Logical Reasoning Made Simple", sub: "A Practical Guide to Solving Puzzles and Preparing for Competitive Exams", author: "Pragya Raj", cover: IMG + "cover.webp",
+    lead: "A practical guide to solving reasoning puzzles with Dimaag Dada: draw every puzzle, place the surest clue first, and let the paper think for you.",
+    more: ["Good practice for school quizzes, interviews, competitive exams and placement tests. Every worked puzzle shows the method, a diagram, the step-by-step solution, Dada's shortcut and the trap to watch for.",
+      "The practice pages are meant to be timed, and the worked answers are at the back. Three mock tests and an exam-wise index finish the book."],
+    pills: [["a", "English edition"], ["s", "PDF + EPUB"], ["p", "289 pages"], ["p", "Sample pages"]],
+    stats: [["289", "pages"], ["16", "chapters"], ["3", "mock tests"], ["2", "files: PDF + EPUB"]],
+    why: [["Every answer checked", "A program tried every possibility for the puzzles; the word-based items were reviewed by hand."], ["One method", "Draw it, place the surest clue first, check the traps. The same steps work on every puzzle."], ["Dada's shortcuts", "Each worked puzzle has the long way and the fast way, plus the trap to watch for."], ["Look first", "Four real pages of the book are on this page, and you can open them as a short sample PDF."]],
     who: ["Students who want sharper thinking, school onwards", "Anyone preparing for competitive exams", "Final-year students getting ready for company placement tests", "Candidates facing logic rounds in interviews", "Parents and teachers who want original puzzles with worked answers"],
     learn: ["Draw a seating or ranking puzzle and place the surest clue first", "Solve blood-relation and direction puzzles without getting lost", "Crack coding-decoding and series patterns", "Handle syllogisms and inequalities with simple diagrams", "Work input-output and data sufficiency step by step", "Use calendar, clock, cube and dice shortcuts", "Spot the trap before you fall into it", "Time yourself on three full mock tests"],
-    details: [["Pages", "289"], ["Format", "PDF (A5 print layout) and EPUB (reflowable, for phones and e-readers)"], ["Language", "English"], ["Author", "Raj, with Dimaag Dada"], ["Puzzles", "192 original puzzles (about 270 questions)"], ["Mock tests", "3 timed mock tests with answer keys"], ["Delivery", "Instant download after payment, both files"]],
-    inside: [[1, "Seating Arrangement", 8], [2, "Floor, Box and Scheduling", 21], [3, "Order and Ranking", 35], [4, "Blood Relations", 48], [5, "Direction Sense", 61], [6, "Coding-Decoding", 74], [7, "Series", 87], [8, "Analogy and Odd One Out", 100], [9, "Syllogism", 113], [10, "Inequalities", 126], [11, "Input-Output", 139], [12, "Data Sufficiency", 152], [13, "Calendars and Clocks", 165], [14, "Cubes, Dice and Spatial", 178], [15, "Statements and Critical Reasoning", 191], [16, "LRDI Sets and IT-Company Logic Puzzles", 204], ["", "3 timed mock tests", 217], ["", "Worked answers", 234], ["", "Exam-wise index", 283]],
+    details: [["Pages", "289"], ["Format", "PDF (A5 print layout) and EPUB (reflowable, for phones and e-readers)"], ["Language", "English"], ["Author", "Pragya Raj"], ["Chapters", "16, from Seating Arrangement to LRDI sets"], ["Mock tests", "3 mock tests, with the worked answers at the back"], ["Delivery", "Instant download after payment, both files"]],
+    inside: [[1, "Seating Arrangement", 8], [2, "Floor, Box and Scheduling Puzzles", 21], [3, "Order and Ranking", 35], [4, "Blood Relations", 48], [5, "Direction Sense", 61], [6, "Coding-Decoding", 74], [7, "Series: Number and Letter", 87], [8, "Analogy and Odd One Out", 100], [9, "Syllogism", 113], [10, "Inequalities", 126], [11, "Input-Output", 139], [12, "Data Sufficiency", 152], [13, "Calendars and Clocks", 165], [14, "Cubes, Dice and Spatial Reasoning", 178], [15, "Statements and Critical Reasoning", 191], [16, "LRDI Sets and IT-Company Logic Puzzles", 204], ["", "Mock tests", 217], ["", "Worked answers", 234], ["", "Exam-wise index", 283], ["", "About the author", 288]],
     gallery: PAGES, pages: PAGES,
-    faq: [["What do I get?", "Two files, both included in the price: the book as a PDF and as an EPUB. You can download them straight after paying."], ["Is there a free preview?", "Yes. The free Chapter 1 opening pages are on this page, and you can read them as a PDF first."], ["Which format should I open?", "The PDF keeps the book's page layout. The EPUB reflows to your screen, so it is easier on a phone."], ["Is it a printed book?", "No. It is a digital book. Nothing is posted to you."], ["How do I pay?", "Add the book to your cart and check out on this site. Payment is handled by Dodo Payments, and you log in with your email first so the book stays with your account. Tax is added at checkout."], ["Who wrote it?", "Raj wrote it with Dimaag Dada. All puzzles are original."]] },
+    faq: [["What do I get?", "Two files, both included in the price: the book as a PDF and as an EPUB. You can download them straight after paying."], ["Can I look inside first?", "Yes. Four real pages are on this page, and you can open them as a short sample PDF."], ["Which format should I open?", "The PDF keeps the book's page layout. The EPUB reflows to your screen, so it is easier on a phone."], ["Is it a printed book?", "No. It is a digital book. Nothing is posted to you."], ["How do I pay?", "Add the book to your cart and check out on this site. Payment is handled by Dodo Payments, and you log in with your email first so the book stays with your account. Tax is added at checkout."], ["Who wrote it?", "Pragya Raj, with Dimaag Dada as the guide. The puzzles are original."]] },
   { slug: "anna-chiklu-puzzle-book", id: "kids", status: "soon", title: "Anna & Chiklu's Puzzle Book", sub: "Puzzles for kids 7–12", cover: "play/img/comic/trail-1-cover.webp",
     lead: "Mazes, number puzzles and spot-the-difference for kids 7 to 12. Coming soon.", pills: [["s", "Coming soon"], ["p", "Ages 7–12"]] }
 ];
@@ -38,12 +40,12 @@ function buyBtns(b, sm){
 }
 function card(b){
   return '<article class="bk-card"><a class="im" href="' + (b.status === "sale" ? href(b) : "#community") + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">' + pills(b)
-    + '<h3><a href="' + (b.status === "sale" ? href(b) : "#community") + '">' + eh(b.title) + "</a></h3><p class=\"bk-meta\">" + (b.status === "sale" ? "289 pages · 192 puzzles · 3 mock tests" : eh(b.lead)) + "</p>" + priceHtml(b)
+    + '<h3><a href="' + (b.status === "sale" ? href(b) : "#community") + '">' + eh(b.title) + "</a></h3><p class=\"bk-meta\">" + (b.status === "sale" ? "289 pages · 16 chapters · 3 mock tests" : eh(b.lead)) + "</p>" + priceHtml(b)
     + '<div class="bk-row">' + buyBtns(b, true) + (b.status === "sale" ? '<a class="bk-link" href="' + href(b) + '">See inside</a>' : "") + "</div></div></article>";
 }
 function carousel(b){
   if (!b.pages || !b.pages.length) return "";
-  return '<section class="bk-sec" id="bk-pages"><h2>See real pages from the book</h2><p class="bk-meta" style="margin:0 0 8px">These are the free Chapter 1 pages, exactly as in the book. <a class="bk-link" href="notes/puzzles-1-en-preview.pdf" target="_blank" rel="noopener">Read the free chapter (PDF)</a></p><div class="bk-cn"><button type="button" data-car="-1" aria-label="Previous page">‹</button><button type="button" data-car="1" aria-label="Next page">›</button></div><div class="bk-car" id="bkcar" tabindex="0" aria-label="Sample pages">'
+  return '<section class="bk-sec" id="bk-pages"><h2>See real pages from the book</h2><p class="bk-meta" style="margin:0 0 8px">These are real pages from the book. <a class="bk-link" href="notes/logical-reasoning-made-simple-sample.pdf" target="_blank" rel="noopener">Open the sample pages (PDF)</a></p><div class="bk-cn"><button type="button" data-car="-1" aria-label="Previous page">‹</button><button type="button" data-car="1" aria-label="Next page">›</button></div><div class="bk-car" id="bkcar" tabindex="0" aria-label="Sample pages">'
     + b.pages.map((p) => '<figure><img src="' + p.src + '" alt="' + eh(p.alt) + '" loading="lazy" width="360" height="510"><figcaption>' + eh(p.cap) + "</figcaption></figure>").join("") + "</div></section>";
 }
 function faq(b){
@@ -56,10 +58,10 @@ function store(){
   const b = BOOKS[0], sale = BOOKS.filter((x) => x.status === "sale");
   return '<div class="bk">'
     + '<section class="bk-hero"><div><span class="bk-eyebrow">Dimaag Dada · Books</span><h1>Puzzle books with Dimaag Dada.</h1><p class="lead">Original puzzles, worked answers and a method you can use in any exam hall or interview.</p>'
-    + '<div class="bk-btns"><button class="btn" type="button" data-scroll="bk-lib">See the books</button><a class="btn ghost" href="' + href(b) + '">See inside Reasoning Samjho</a></div>'
-    + '<ul class="bk-facts"><li><b>289</b> pages</li><li><b>192</b> original puzzles</li><li><b>3</b> mock tests</li></ul></div>'
+    + '<div class="bk-btns"><button class="btn" type="button" data-scroll="bk-lib">See the books</button><a class="btn ghost" href="' + href(b) + '">See inside the book</a></div>'
+    + '<ul class="bk-facts"><li><b>289</b> pages</li><li><b>16</b> chapters</li><li><b>3</b> mock tests</li></ul></div>'
     + '<div class="bk-collage"><span class="bk-chip">Instant download</span><img class="cv" src="' + b.cover + '" alt="' + eh(b.title + " book cover") + '" width="300" height="425"><img class="dd" src="img/dada-3d.webp" alt="" width="120" height="208"></div></section>'
-    + '<div class="bk-trust"><div><span class="i">1</span><span><b>Instant download</b>PDF and EPUB after payment</span></div><div><span class="i">2</span><span><b>Answers checked</b>A program tried every possibility</span></div><div><span class="i">3</span><span><b>Free preview</b>Read Chapter 1’s opening pages first</span></div><div><span class="i">4</span><span><b>Secure checkout</b>Paid through trusted payment partners</span></div></div>'
+    + '<div class="bk-trust"><div><span class="i">1</span><span><b>Instant download</b>PDF and EPUB after payment</span></div><div><span class="i">2</span><span><b>Answers checked</b>A program tried every possibility</span></div><div><span class="i">3</span><span><b>Look inside</b>Four real pages to read first</span></div><div><span class="i">4</span><span><b>Secure checkout</b>Paid through trusted payment partners</span></div></div>'
     + '<section class="bk-sec"><h2>What do you want the book for?</h2><div class="bk-goals"><a class="bk-goal" href="' + href(b) + '"><b>Sharper thinking</b><span>School quizzes and interviews. Start with the method.</span></a><a class="bk-goal" href="' + href(b) + '"><b>Competitive exams</b><span>Practice sets, a boss puzzle per chapter and mock tests.</span></a><a class="bk-goal" href="' + href(b) + '"><b>Placement tests</b><span>Logic rounds and company-style puzzle sets.</span></a></div></section>'
     + '<section class="bk-sec" id="bk-lib"><h2>The books</h2><div class="bk-grid">' + BOOKS.map(card).join("") + "</div></section>"
     + carousel(b)
@@ -90,7 +92,7 @@ function product(slug){
 
 // ---- interactions (one delegated handler; works after every re-render)
 function setGal(i){
-  const gal = document.getElementById("bkgal"); if (!gal) return; const b = find("reasoning-samjho"); const all = [{ src: b.cover, alt: b.title + " book cover" }].concat(b.gallery);
+  const gal = document.getElementById("bkgal"); if (!gal) return; const b = find("logical-reasoning-made-simple"); const all = [{ src: b.cover, alt: b.title + " book cover" }].concat(b.gallery);
   i = (i + all.length) % all.length; gal.dataset.i = i; const im = document.getElementById("bkgi"); im.src = all[i].src; im.alt = all[i].alt;
   document.getElementById("bkgc").textContent = (i + 1) + " / " + all.length; gal.querySelectorAll("[data-gi]").forEach((t) => t.setAttribute("aria-current", +t.dataset.gi === i ? "true" : "false"));
 }
@@ -105,5 +107,5 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { const gal = document.getElementById("bkgal"); if (!gal || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return; if (e.key === "ArrowLeft") setGal(+gal.dataset.i - 1); if (e.key === "ArrowRight") setGal(+gal.dataset.i + 1); });
 
-window.DDBOOK = { store, product, BOOKS, thumb: (id) => id === "reasoning" ? "img/puzzles-cover-en.jpg" : "img/jigsaw/mystery-house-sm.webp" };
+window.DDBOOK = { store, product, BOOKS, thumb: (id) => id === "reasoning" ? IMG + "cover.webp" : "img/jigsaw/mystery-house-sm.webp" };
 })();
