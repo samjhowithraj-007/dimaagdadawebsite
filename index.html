@@ -710,6 +710,7 @@ function openCart(note){
 }
 function gate(go){
   const a = 2 + Math.floor(Math.random() * 8), c = 3 + Math.floor(Math.random() * 7), b = $("cartbody");
+  if (!$("cartdlg").open) $("cartdlg").showModal();   // Buy now can reach the gate with the cart closed
   b.innerHTML = '<button class="x" type="button" id="ctx" aria-label="Close">×</button><h3 id="ct-t">Grown-ups only</h3><p>What is ' + a + " × " + c + '?</p><input id="gin" inputmode="numeric" autocomplete="off" aria-label="Answer" style="max-width:8em"><div class="row2"><button class="btn" type="button" id="ggo">Continue</button><button class="btn ghost" type="button" id="gback">Back to cart</button></div><div class="err" id="gerr" role="alert"></div>';
   $("ctx").onclick = () => $("cartdlg").close(); $("gback").onclick = () => openCart();
   $("ggo").onclick = () => { const v = $("gin").value.trim(); if (!v) { $("gerr").textContent = "Enter the answer first."; return; } if (+v !== a * c) { $("gerr").textContent = "Not quite. Ask a grown-up to help."; return; } go(); };
@@ -719,6 +720,7 @@ async function checkout(){
   if (!items.length) { openCart(); return; }
   if (!tok()) { $("cartdlg").close(); openLogin(() => checkout()); return; }
   gate(async () => {
+    if (!$("cartdlg").open) $("cartdlg").showModal();
     $("cartbody").innerHTML = '<h3 id="ct-t">Opening secure checkout…</h3><p>One moment. You will go to our payment partner, Dodo Payments, and come back here after paying.</p>';
     try { const o = await api("/order", { items, token: tok() }); location.href = o.checkout_url; }
     catch (e) { if (/sign in/i.test(e.message || "")) { signOutLocal(); hdr(); $("cartdlg").close(); openLogin(() => openCart()); } else openCart(e.message + " Nothing was charged."); }
