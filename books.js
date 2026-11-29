@@ -1,9 +1,8 @@
 // Dimaag Dada book store + product page. Data-driven: one object per book, sections skip when their data is empty.
-// Honest page: no ratings, reviews, urgency, MRP strike-through or "save %". Prices must match Gumroad / Dodo.
+// Honest page: no ratings, reviews, urgency, MRP strike-through or "save %". Prices must match the Dodo product.
 (function(){
 const eh = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const R = (n) => "₹" + n;
-const gum = () => { const b = BOOKP.buy.en; return BOOKP.launchOn ? b.replace(/\/$/, "") + "/" + BOOKP.launchCode : b; };
 
 const PAGES = [1, 2, 3, 4].map((n) => ({ src: "img/books/reasoning-samjho/page-" + n + ".webp", alt: ["Chapter 1 title page: Seating Arrangement, with Dimaag Dada", "Dada's class story page from the free chapter", "Sneak peek of the rest of Chapter 1", "End of the free chapter with Dimaag Dada waving"][n - 1],
   cap: ["Chapter opener", "Dada's class story", "A look at what is inside", "Get the full book"][n - 1] }));
@@ -21,7 +20,7 @@ const BOOKS = [
     details: [["Pages", "289"], ["Format", "PDF (A5 print layout) and EPUB (reflowable, for phones and e-readers)"], ["Language", "English"], ["Author", "Raj, with Dimaag Dada"], ["Puzzles", "192 original puzzles (about 270 questions)"], ["Mock tests", "3 timed mock tests with answer keys"], ["Delivery", "Instant download after payment, both files"]],
     inside: [[1, "Seating Arrangement", 8], [2, "Floor, Box and Scheduling", 21], [3, "Order and Ranking", 35], [4, "Blood Relations", 48], [5, "Direction Sense", 61], [6, "Coding-Decoding", 74], [7, "Series", 87], [8, "Analogy and Odd One Out", 100], [9, "Syllogism", 113], [10, "Inequalities", 126], [11, "Input-Output", 139], [12, "Data Sufficiency", 152], [13, "Calendars and Clocks", 165], [14, "Cubes, Dice and Spatial", 178], [15, "Statements and Critical Reasoning", 191], [16, "LRDI Sets and IT-Company Logic Puzzles", 204], ["", "3 timed mock tests", 217], ["", "Worked answers", 234], ["", "Exam-wise index", 283]],
     gallery: PAGES, pages: PAGES,
-    faq: [["What do I get?", "Two files, both included in the price: the book as a PDF and as an EPUB. You can download them straight after paying."], ["Is there a free preview?", "Yes. The free Chapter 1 opening pages are on this page, and you can read them as a PDF first."], ["Which format should I open?", "The PDF keeps the book's page layout. The EPUB reflows to your screen, so it is easier on a phone."], ["Is it a printed book?", "No. It is a digital book. Nothing is posted to you."], ["How do I pay?", "You can buy it on Gumroad now. Card checkout on this site is being switched on, and the cart already holds the book for it."], ["Who wrote it?", "Raj wrote it with Dimaag Dada. All puzzles are original."]] },
+    faq: [["What do I get?", "Two files, both included in the price: the book as a PDF and as an EPUB. You can download them straight after paying."], ["Is there a free preview?", "Yes. The free Chapter 1 opening pages are on this page, and you can read them as a PDF first."], ["Which format should I open?", "The PDF keeps the book's page layout. The EPUB reflows to your screen, so it is easier on a phone."], ["Is it a printed book?", "No. It is a digital book. Nothing is posted to you."], ["How do I pay?", "Add the book to your cart and check out on this site. Payment is handled by Dodo Payments, and you log in with your email first so the book stays with your account. Tax is added at checkout."], ["Who wrote it?", "Raj wrote it with Dimaag Dada. All puzzles are original."]] },
   { slug: "anna-chiklu-puzzle-book", id: "kids", status: "soon", title: "Anna & Chiklu's Puzzle Book", sub: "Puzzles for kids 7–12", cover: "play/img/comic/trail-1-cover.webp",
     lead: "Mazes, number puzzles and spot-the-difference for kids 7 to 12. Coming soon.", pills: [["s", "Coming soon"], ["p", "Ages 7–12"]] }
 ];
@@ -30,14 +29,12 @@ const href = (b) => "#book/" + b.slug;
 
 function priceHtml(b){
   if (b.status !== "sale") return '<span class="bk-pn">Price announced at launch</span>';
-  const z = BOOKP;
-  return z.launchOn ? '<span class="bk-p">' + R(z.launch) + '</span><small class="bk-pt">Launch price until ' + eh(z.launchEndsLabel) + ", then " + R(z.price) + ". Final amount shown at checkout.</small>"
-                    : '<span class="bk-p">' + R(z.price) + '</span><small class="bk-pt">Final amount shown at checkout.</small>';
+  return '<span class="bk-p">' + R(BOOKP.price) + ' <small style="font-size:15px;font-weight:700">+ tax</small></span><small class="bk-pt">Tax is added at checkout; the final amount is shown on the secure Dodo Payments page.</small>';
 }
 const pills = (b) => '<div class="bk-pills">' + (b.pills || []).map((p) => '<span class="bk-pill ' + p[0] + '">' + eh(p[1]) + "</span>").join("") + "</div>";
 function buyBtns(b, sm){
   if (b.status !== "sale") return '<span class="btn off' + (sm ? " sm" : "") + '" aria-disabled="true">Coming soon</span><a class="bk-link" href="#community">Follow Dada to hear first</a>';
-  return '<button class="btn' + (sm ? " sm" : "") + '" type="button" data-addcart="' + b.id + '">Add to cart</button><a class="btn ghost' + (sm ? " sm" : "") + '" href="' + gum() + '" target="_blank" rel="noopener">Buy on Gumroad</a>';
+  return '<button class="btn' + (sm ? " sm" : "") + '" type="button" data-buynow="' + b.id + '">Buy now</button><button class="btn ghost' + (sm ? " sm" : "") + '" type="button" data-addcart="' + b.id + '">Add to cart</button>';
 }
 function card(b){
   return '<article class="bk-card"><a class="im" href="' + (b.status === "sale" ? href(b) : "#community") + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">' + pills(b)
@@ -88,7 +85,7 @@ function product(slug){
     + '<section class="bk-sec"><h2>Inside the book</h2><ol class="bk-toc">' + b.inside.map((c) => "<li><span>" + (c[0] ? "Chapter " + c[0] + " · " : "") + eh(c[1]) + "</span><span>p. " + c[2] + "</span></li>").join("") + "</ol></section>"
     + carousel(b) + faq(b)
     + (others.length ? '<section class="bk-sec"><h2>You may also like</h2><div class="bk-grid">' + others.map(card).join("") + "</div></section>" : "")
-    + '<div class="bk-sticky" aria-label="Add to cart"><div class="in"><div><b>' + eh(b.title) + "</b><small>" + (BOOKP.launchOn ? R(BOOKP.launch) + " launch price" : R(BOOKP.price)) + ' · final amount at checkout</small></div><button class="btn sm" type="button" data-addcart="' + b.id + '">Add to cart</button></div></div></div>';
+    + '<div class="bk-sticky" aria-label="Add to cart"><div class="in"><div><b>' + eh(b.title) + "</b><small>" + R(BOOKP.price) + ' + tax</small></div><button class="btn sm" type="button" data-addcart="' + b.id + '">Add to cart</button></div></div></div>';
 }
 
 // ---- interactions (one delegated handler; works after every re-render)
@@ -108,5 +105,5 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { const gal = document.getElementById("bkgal"); if (!gal || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return; if (e.key === "ArrowLeft") setGal(+gal.dataset.i - 1); if (e.key === "ArrowRight") setGal(+gal.dataset.i + 1); });
 
-window.DDBOOK = { store, product, BOOKS, gum, thumb: (id) => id === "reasoning" ? "img/puzzles-cover-en.jpg" : "img/jigsaw/mystery-house-sm.webp" };
+window.DDBOOK = { store, product, BOOKS, thumb: (id) => id === "reasoning" ? "img/puzzles-cover-en.jpg" : "img/jigsaw/mystery-house-sm.webp" };
 })();

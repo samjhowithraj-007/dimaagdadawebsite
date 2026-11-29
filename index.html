@@ -224,7 +224,7 @@ dialog.dd .line>div:last-child{white-space:nowrap;flex:none}
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=2"></script>
+<script src="books.js?v=5"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -430,33 +430,8 @@ document.getElementById("theme").addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("dd-theme", next); } catch (e) {}
 });
-const BOOKP = {
-  title: "Reasoning Samjho", sub: "Puzzle se Selection tak",
-  price: 299, launch: 275,
-  launchCode: "DADA", launchEnds: "2026-11-30T19:17:00+05:30", launchEndsLabel: "30 Nov", codeLive: true,
-  buy: { en: "https://samjhowithraj.gumroad.com/l/reasoning-samjho-en" }
-};
-BOOKP.launchOn = BOOKP.codeLive && Date.now() < Date.parse(BOOKP.launchEnds);
-function pzBuy(key, label, price){
-  const u = BOOKP.buy[key] && (BOOKP.launchOn ? BOOKP.buy[key].replace(/\/$/, "") + "/" + BOOKP.launchCode : BOOKP.buy[key]);
-  return u ? `<a class="btn" href="${u}" target="_blank" rel="noopener">${label} · ₹${price}</a>` : `<span class="btn ghost" aria-disabled="true">${label} · Coming soon</span>`;
-}
-function bookStore(){
-  const Z = BOOKP, now = Z.launchOn ? Z.launch : Z.price;
-  const pr = Z.launchOn ? `<s>₹${Z.price}</s> <b>₹${Z.launch}</b> <span class="chip2">Launch offer · ends ${Z.launchEndsLabel}</span>`
-                        : `<b>₹${Z.price}</b>`;
-  return `<section class="bookhero"><img class="cov" src="img/puzzles-cover-en.jpg" alt="Reasoning Samjho: Puzzle se Selection tak, book cover in navy and gold with 3D Dimaag Dada and Raj" width="420" height="596">
-    <div><p class="eyebrow">Dimaag Dada · Puzzle book</p><h2>${Z.title}: ${Z.sub}</h2>
-      <p class="lead">Reasoning for competitive exams, taught by Dimaag Dada in his tuition class: draw it, place the surest clue first, and let the paper think for you.</p>
-      <ul class="ticks"><li>192 original reasoning puzzles, from easy to hard</li><li>Good practice for school quizzes, interviews and competitive exams</li><li>3 mock tests; every answer checked</li><li>English edition, PDF + EPUB</li></ul>
-      <p class="note">by <b>Raj</b></p>
-      <div class="pricebox"><img class="mascot" src="img/dada-3d.webp" alt="Dimaag Dada giving a thumbs up" width="96" height="166"><div class="price">${pr}</div>
-        <div class="buyrow">${pzBuy("en", "Buy on Gumroad", now)}<button class="btn ghost" type="button" data-addcart="reasoning">Add to cart</button></div>
-        <p class="note" style="margin:8px 0 0">Instant PDF + EPUB download after payment. Buy now on Gumroad, or add it to your cart: card checkout on this site opens soon.</p></div></div></section>
-  <section class="sec"><p class="eyebrow">Free preview</p><h2>Chapter 1: Seating Arrangement</h2>
-    <p class="lead">The chapter's title page, Dada's class story and a peek at what's inside. Every competitive exam paper has a seating set.</p>
-    <div class="pgrid"><div class="pcard"><b>Chapter 1</b><span>Seating Arrangement</span><div><a href="notes/puzzles-1-en-preview.pdf" target="_blank" rel="noopener">Read the free chapter (PDF)</a></div></div></div></section>`;
-}
+// Reasoning Samjho is sold through Dodo Payments only (checkout on this site). Rs299 + tax (5% GST at Dodo checkout), no launch code from 1 Dec.
+const BOOKP = { price: 299 };
 // ---------- Dimaag Dada jigsaw (5 Nov 2026): drag pieces from the tray; a piece clicks in when it is in the right place ----------
 const JIGSAW = { img: "img/jigsaw/mystery-house.webp", w: 1533, h: 1050, title: "Dimaag Dada's Mystery House",
   levels: [["Easy", 4, 3], ["Medium", 6, 4], ["Hard", 8, 6]] };
@@ -679,9 +654,8 @@ const tok = () => L.get("tok", null), mail = () => L.get("email", null);
 const setEnt = (e) => L.set("ent", { club: !!(e && e.club), own: (e && e.own) || [] });
 const signOutLocal = () => { L.set("tok", null); L.set("email", null); setEnt(null); };
 const rs = (n) => "₹" + n;
-const gum = () => { const b = BOOKP.buy.en; return BOOKP.launchOn ? b.replace(/\/$/, "") + "/" + BOOKP.launchCode : b; };
 const CAT = () => ({
-  reasoning: { name: "Reasoning Samjho: Puzzle se Selection tak", sub: "English, PDF + EPUB", price: BOOKP.launchOn ? BOOKP.launch : BOOKP.price, dodo: false },
+  reasoning: { name: "Reasoning Samjho: Puzzle se Selection tak", sub: "English, PDF + EPUB", price: BOOKP.price, dodo: true },
   pack: { name: "Club scene pack", sub: "5 jigsaws, digital", price: 59, dodo: true }
 });
 const baseCart = () => L.get("cart", []).filter((k) => k === "pack"), xCart = () => L.get("cartx", []).filter((k) => k === "reasoning");
@@ -721,12 +695,9 @@ function openCart(note){
   let h = '<button class="x" type="button" id="ctx" aria-label="Close cart">×</button><h3 id="ct-t">Cart <span class="bk-pill p" style="vertical-align:middle;margin-left:6px">' + keys.length + (keys.length === 1 ? ' item' : ' items') + '</span></h3>' + (keys.length ? '<p class="note" style="margin:0 0 6px;font-weight:700">Instant download after payment \u00B7 PDF and EPUB</p>' : '');
   if (!keys.length) h += '<p>Your cart is empty.</p><div class="row2"><a class="btn" href="#books" id="ctgo">See the book</a><a class="btn ghost" href="#shop" id="ctgo2">Open the shop</a></div>';
   else {
-    h += keys.map((k) => '<div class="line"><div style="display:flex;gap:10px;align-items:center;min-width:0"><img src="' + DDBOOK.thumb(k) + '" alt="" width="44" height="58" style="width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><span style="min-width:0"><b>' + eh(cat[k].name) + "</b><small>" + eh(cat[k].sub) + (cat[k].dodo ? "" : " · card checkout opens soon") + '</small></span></div><div><b>' + rs(cat[k].price) + (cat[k].dodo ? ' <small style="font-weight:600;opacity:.8">+ tax</small>' : '') + '</b> <button class="ib" style="color:var(--ink);border-color:var(--line);width:30px;height:30px;font-size:15px" type="button" data-drop="' + k + '" aria-label="Remove ' + eh(cat[k].name) + '">×</button></div></div>').join("");
-    const onSite = dodoKeys.reduce((a, k) => a + cat[k].price, 0), onGum = soon.reduce((a, k) => a + cat[k].price, 0);
-    if (dodoKeys.length && !soon.length) h += '<div class="tot"><span>Estimated total</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 10px">Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.</p>';
-    else if (dodoKeys.length) h += '<div class="tot"><span>Pay on this site</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 6px">Plus tax. Checkout charges this part; the final amount is shown on the secure Dodo Payments page.</p><div class="tot" style="font-size:16px"><span>Reasoning Samjho on Gumroad</span><span>' + rs(onGum) + '</span></div><p class="note" style="margin:2px 0 10px">Paid separately on Gumroad, at the price shown there.</p>';
-    else h += '<div class="tot"><span>Reasoning Samjho on Gumroad</span><span>' + rs(onGum) + '</span></div><p class="note" style="margin:2px 0 10px">Card checkout on this site opens soon. Buy it now on Gumroad, at the price shown there.</p>';
-    if (soon.length) h += '<div class="row2"><a class="btn ghost" href="' + gum() + '" target="_blank" rel="noopener">Buy on Gumroad \u00B7 ' + rs(cat.reasoning.price) + "</a></div>";
+    h += keys.map((k) => '<div class="line"><div style="display:flex;gap:10px;align-items:center;min-width:0"><img src="' + DDBOOK.thumb(k) + '" alt="" width="44" height="58" style="width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><span style="min-width:0"><b>' + eh(cat[k].name) + "</b><small>" + eh(cat[k].sub) + '</small></span></div><div><b>' + rs(cat[k].price) + (cat[k].dodo ? ' <small style="font-weight:600;opacity:.8">+ tax</small>' : '') + '</b> <button class="ib" style="color:var(--ink);border-color:var(--line);width:30px;height:30px;font-size:15px" type="button" data-drop="' + k + '" aria-label="Remove ' + eh(cat[k].name) + '">×</button></div></div>').join("");
+    const onSite = dodoKeys.reduce((a, k) => a + cat[k].price, 0);
+    h += '<div class="tot"><span>Estimated total</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 10px">Plus tax. Have a coupon? Enter it on the secure Dodo Payments page, where the final amount is shown.</p>';
     if (dodoKeys.length) h += '<div class="row2" style="margin-top:12px"><button class="btn" type="button" id="ctpay">' + (tok() ? "Checkout" : "Log in to checkout") + '</button></div><p class="note" style="margin:8px 0 0">Secure payment by Dodo Payments.</p>';
     h += '<div class="err" id="cterr" role="alert">' + eh(note || "") + "</div>";
   }
@@ -744,8 +715,8 @@ function gate(go){
 }
 async function checkout(){
   const cat = CAT(), items = cartKeys().filter((k) => cat[k].dodo);
-  if (!items.length) { openCart("Card checkout for the book opens soon. Buy it on Gumroad now."); return; }
-  if (!tok()) { $("cartdlg").close(); openLogin(() => openCart()); return; }
+  if (!items.length) { openCart(); return; }
+  if (!tok()) { $("cartdlg").close(); openLogin(() => checkout()); return; }
   gate(async () => {
     $("cartbody").innerHTML = '<h3 id="ct-t">Opening secure checkout…</h3><p>One moment. You will go to our payment partner, Dodo Payments, and come back here after paying.</p>';
     try { const o = await api("/order", { items, token: tok() }); location.href = o.checkout_url; }
@@ -755,7 +726,8 @@ async function checkout(){
 
 $("acct").addEventListener("click", () => openLogin());
 $("cartbtn").addEventListener("click", () => openCart());
-document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-addcart]"); if (!a) return; addItem(a.dataset.addcart); hdr(); openCart(); });
+document.addEventListener("click", (e) => { const bn = e.target.closest && e.target.closest("[data-buynow]"); if (bn) { addItem(bn.dataset.buynow); hdr(); checkout(); return; }
+  const a = e.target.closest && e.target.closest("[data-addcart]"); if (!a) return; addItem(a.dataset.addcart); hdr(); openCart(); });
 addEventListener("storage", (e) => { if (e.key && !/^dp-(tok|email|ent|cart|cartx)$/.test(e.key)) return; hdr(); if ($("cartdlg").open) openCart(); });
 addEventListener("hashchange", () => { $("cartdlg").close(); });
 hdr();
