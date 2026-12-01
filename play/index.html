@@ -155,7 +155,12 @@ const PRODUCTS = [
   { k: "book", cat: "Books", img: "img/puzzle-book.webp", t: "Dada Puzzle Book 1", s: "100 brain-training puzzles · PDF · coming soon", badge: "soon", soon: 1 },
   { k: "comic", cat: "Comics", img: "img/comics-trail.webp", t: "Dada Comics #1 · free to read in the app", s: "The Puzzle Trail · Anna & Chiklu", badge: "new", free: "comics.html" },
   { k: "book2", cat: "Books", img: "img/comic/trail-1-cover.webp", t: "Anna &amp; Chiklu's Puzzle Book", s: "Puzzles for all ages · coming soon", badge: "soon", soon: 1 },
-  { k: "pencil", cat: "Stationery", img: "img/stationery.webp", t: "Dada pencil set", s: "Printed items · coming soon", badge: "soon", soon: 1 }
+  { k: "pencil", cat: "Stationery", img: "img/stationery.webp", t: "Dada pencil set", s: "Printed items · coming soon", badge: "soon", soon: 1 },
+  { k: "mug", cat: "Stationery", img: "img/merch-mug.webp", imgS: "img/merch-mug-sm.webp", t: "“Think first, then speak” mug", s: "Ceramic, 330 ml · coming soon", badge: "soon", soon: 1 },
+  { k: "stick", cat: "Stationery", img: "img/merch-stickers.webp", imgS: "img/merch-stickers-sm.webp", t: "Dada sticker sheet", s: "Pack of 6 die-cut vinyl stickers · coming soon", badge: "soon", soon: 1 },
+  { k: "cal", cat: "Stationery", img: "img/merch-calendar.webp", imgS: "img/merch-calendar-sm.webp", t: "Puzzle desk calendar 2027", s: "A puzzle every week · coming soon", badge: "soon", soon: 1 },
+  { k: "note", cat: "Stationery", img: "img/merch-notebook.webp", imgS: "img/merch-notebook-sm.webp", t: "Dada notebook", s: "A5 kraft spiral, 160 ruled pages · coming soon", badge: "soon", soon: 1 },
+  { k: "pad", cat: "Stationery", img: "img/merch-notes.webp", imgS: "img/merch-notes-sm.webp", t: "Dada sticky notes", s: "100 sheets · “Small steps, big ideas” · coming soon", badge: "soon", soon: 1 }
 ];
 const app = document.getElementById("app");
 const $ = id => document.getElementById(id);
@@ -218,6 +223,8 @@ function clubTab(){
   return `<div class="hero" style="min-height:170px;background:linear-gradient(160deg,#2b1640,#10262a)"><img class="dada" src="img/dada-thumbs.webp" alt="Dimaag Dada giving a thumbs up" width="110" height="190" style="height:86%"><span class="eyebrow">Dada Club</span><h2>Every game. New puzzles every month.</h2><p>Cancel any time</p></div>
   <div class="seg" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="${!yearly}">Monthly</button><button type="button" data-bill="y" aria-pressed="${yearly}">Yearly · 2 months free</button></div>
   <div class="tiers">${tierCard("Club Play", "play", ["All jigsaws + board games", "New scenes every month", "No ads"])}${tierCard("Club Pro", "pro", ["Everything in Club Play", "Dada video classes (coming soon)", "Printable workbooks (coming soon)", "10% off in the Shop"], 1)}${tierCard("Family", "fam", ["Club Pro for up to 4 people", "Separate profiles + progress"])}</div>
+  <div class="sec" id="pass"><h3>Dada Pass</h3><span>Coming soon</span></div>
+  <div class="course"><div class="gx" style="background:linear-gradient(135deg,#7b3fd1,#ffcd44)">Pass</div><div style="min-width:0"><b style="font-size:15px">Dada Pass: every puzzle, fully solved</b><p>Today's puzzle stays free. The Pass opens the full puzzle archive with step-by-step Dada solutions, streaks, timed practice and a monthly PDF pack. Reasoning mock-test sets come too.</p><p>Prices will be announced at launch. No ads.</p><a class="cta off" style="padding:6px 12px;font-size:12px" href="${CONFIG.WHATSAPP}" target="_blank" rel="noopener">Tell me when it opens</a></div></div>
   <p class="foot" style="margin-top:14px">Free plan: 3 scenes, 1 daily puzzle, 1 free Club puzzle every week.</p>${testNote()}`;
 }
 function learnTab(){
