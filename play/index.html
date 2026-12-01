@@ -61,6 +61,10 @@ main{max-width:1000px;margin:0 auto;padding:16px 16px 110px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 14px;max-width:420px}
 .seg button{border:0;border-radius:9px;padding:8px;background:transparent;color:var(--muted);font:700 13px var(--body)}.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.memb{max-width:560px;margin:0 auto}.mcard{padding:20px;gap:12px}.mcard .big{font-size:34px}.mcard .renew{margin:0;color:var(--muted);font-size:14px}.mcard .cta{width:100%;text-align:center}.mcard .who{margin:0;font-size:14px;color:var(--muted)}
+.lnk{background:none;border:0;padding:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.cmp{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--panel)}.cmp summary{cursor:pointer;font-weight:700}
+.cmprow{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line);margin-top:8px}.cmprow span{color:var(--cyan);font-weight:700}.cmprow small{color:var(--muted)}
 .tier{border-radius:20px;padding:16px;background:var(--panel);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
 .tier.best{background:linear-gradient(160deg,#2b1640,#14272b);border:1.5px solid var(--pink);box-shadow:0 10px 30px rgba(234,76,247,.18)}
 .tier .top2{display:flex;justify-content:space-between;align-items:center}.tier h3{font-size:20px}
@@ -218,16 +222,26 @@ function readTab(){
 }
 function tierCard(n, k, list, best, planned){
   const v = val(k) * (yearly ? 10 : 1);
-  return `<div class="tier${best ? " best" : ""}"><div class="top2"><h3>${n}</h3>${best ? '<span class="ribbon">MOST POPULAR</span>' : ""}</div><div class="big">${money(v)} <small>+ tax / ${yearly ? "year" : "month"}</small></div><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>${planned && planned.length ? `<p class="plh">Planned, not included yet</p><ul class="pl">${planned.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+  return `<div class="tier${best ? " best" : ""}"><div class="top2"><h3>${n}</h3></div><div class="big">${money(v)} <small>+ tax / ${yearly ? "year" : "month"}</small></div><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>${planned && planned.length ? `<p class="plh">Planned, not included yet</p><ul class="pl">${planned.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
   <button class="cta" type="button" data-pay="${(Math.round(v * 100))}" data-items="${k}:${yearly ? "y" : "m"}" data-what="${n} · ${yearly ? "yearly" : "monthly"}">Join ${n}</button></div>`;
 }
+const OPEN_EXTRA_PLANS = false;   // Pro and Family show their join buttons again only when their planned extras exist
 function clubTab(){
-  return `<div class="hero" style="min-height:170px;background:linear-gradient(160deg,#2b1640,#10262a)"><img class="dada" src="img/dada-thumbs.webp" alt="Dimaag Dada giving a thumbs up" width="110" height="190" style="height:86%"><span class="eyebrow">Dada Club</span><h2>Every Club jigsaw scene.</h2><p>Kept with your account</p></div>
-  <div class="seg" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="${!yearly}">Monthly</button><button type="button" data-bill="y" aria-pressed="${yearly}">Yearly · 2 months free</button></div>
-  <div class="tiers">${tierCard("Club Play", "play", ["Every Club jigsaw scene"], 0, ["More scenes added over time"])}${tierCard("Club Pro", "pro", ["Every Club jigsaw scene"], 1, ["Dada video classes", "Printable workbooks", "10% off in the Shop"])}${tierCard("Family", "fam", ["Every Club jigsaw scene"], 0, ["Up to 4 people", "Separate profiles and progress"])}</div>
-  <div class="sec" id="pass"><h3>Dada Pass</h3><span>Coming soon</span></div>
-  <div class="course"><div class="gx" style="background:linear-gradient(135deg,#7b3fd1,#ffcd44)">Pass</div><div style="min-width:0"><b style="font-size:15px">Dada Pass: every puzzle, fully solved</b><p>Today's puzzle stays free. The Pass opens the full puzzle archive with step-by-step Dada solutions, streaks, timed practice and a monthly PDF pack. Reasoning mock-test sets come too.</p><p>Prices will be announced at launch. No ads.</p><a class="cta off" style="padding:6px 12px;font-size:12px" href="${CONFIG.WHATSAPP}" target="_blank" rel="noopener">Tell me when it opens</a></div></div>
-  <p class="foot" style="margin-top:14px">Free plan: 3 scenes, 1 daily puzzle, 1 free Club puzzle every week. All three plans open the same Club scenes today; the extras marked planned are not part of any plan yet.</p>${testNote()}`;
+  const scenes = SCENES.filter(x => !x.free).length, per = yearly ? "year" : "month", mult = yearly ? 10 : 1;
+  const who = tok() ? `Signed in as <b>${esc(acctEmail() || "")}</b> · <button class="lnk" type="button" id="signout">Sign out</button>` : `Already a member? <button class="lnk" type="button" id="signin">Log in</button>`;
+  const other = OPEN_EXTRA_PLANS
+    ? `<div class="tiers">${tierCard("Club Pro", "pro", ["Every Club jigsaw scene"], 0, ["Dada video classes", "Printable workbooks", "10% off in the Shop"])}${tierCard("Family", "fam", ["Every Club jigsaw scene"], 0, ["Up to 4 people", "Separate profiles and progress"])}</div>`
+    : `<div class="cmprow"><b>Club Pro</b><span>${money(val("pro") * mult)} + tax / ${per}</span><small>Opens the same Club scenes today. Planned extras: Dada video classes, printable workbooks, 10% off in the Shop.</small></div>
+       <div class="cmprow"><b>Family</b><span>${money(val("fam") * mult)} + tax / ${per}</span><small>Opens the same Club scenes today. Planned extra: up to 4 people with separate profiles and progress.</small></div>
+       <p class="foot" style="text-align:left">Pro and Family are not open for new sign-ups until their extras are ready. Existing members keep their plan and access.</p>`;
+  return `<div class="memb"><div class="seg" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="${!yearly}">Monthly</button><button type="button" data-bill="y" aria-pressed="${yearly}">Yearly · 2 months free</button></div>
+  <div class="tier best mcard"><h3>Club Play</h3><div class="big">${money(val("play") * mult)} <small>+ tax / ${per}</small></div>
+    <p class="renew">Billed every ${per} and renewed until you cancel. 18% GST is added at checkout in India.</p>
+    <ul><li>Every Club jigsaw scene: ${scenes} today, each at 12, 24 or 48 pieces</li><li>Your plan stays with your account on every device</li></ul>
+    <button class="cta" type="button" data-pay="${Math.round(val("play") * mult * 100)}" data-items="play:${yearly ? "y" : "m"}" data-what="Club Play · ${yearly ? "yearly" : "monthly"}">Join Dada Club</button>
+    <p class="who">${who}</p>
+    <p class="foot" style="text-align:left;margin:0">You can cancel any time and keep access until the end of the period you paid for (see Terms and Refunds). The free plan keeps 3 scenes, the daily puzzle and 1 free Club puzzle every week.</p></div>
+  <details class="cmp"><summary>Compare other plans</summary>${other}</details>${testNote()}</div>`;
 }
 function learnTab(){
   const C = [["Reasoning for exams", "Competitive exam reasoning · 20 lessons", "#19e6e6", "#3ddc84"], ["Vedic maths tricks", "Fast mental maths · 12 lessons", "#ffb904", "#ff7a59"], ["Puzzle solving", "Beginner to advanced · 15 lessons", "#ea4cf7", "#ffb904"]];
@@ -485,12 +499,12 @@ function render(){
     document.title = s.title + " · Dimaag Dada"; app.innerHTML = playPage(s); setTab("play"); startGame(s, store.get("lv", 0)); }
   else if (a === "read") { document.title = "Read & Watch · Dimaag Dada"; app.innerHTML = readTab() + footer(); setTab("read"); }
   else if (a === "club" || a === "shop") { const emb = document.documentElement.classList.contains("embed"); fixedCat = (a === "shop" && id && PRODUCTS.some(p => p.cat === id)) ? id : null; if (fixedCat) shopCat = fixedCat;
-    if (emb && a === "club") { document.title = "Dada Club · Dimaag Dada"; app.innerHTML = clubTab() + footer(); }
-    else if (emb && a === "shop") { document.title = "Dada Shop · Dimaag Dada"; app.innerHTML = (fixedCat ? "" : '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>') + shopTab() + footer(); }
+    if (emb && a === "club") { document.title = "Dada Club · Dimaag Dada"; app.innerHTML = clubTab(); }
+    else if (emb && a === "shop") { document.title = "Dada Shop · Dimaag Dada"; app.innerHTML = (fixedCat ? "" : '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>') + shopTab() + (fixedCat ? "" : footer()); }
     else { document.title = "Club & Shop · Dimaag Dada"; app.innerHTML = clubTab() + '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>' + shopTab() + footer(); }
     setTab("club"); }
   else { if (a === "learn") { location.hash = "#/"; return; } document.title = "Dimaag Dada · Play, Read, Club"; app.innerHTML = playTab() + footer(); setTab("play"); }
-  if (!G) app.insertAdjacentHTML("afterbegin", acctBar());
+  if (!G && !document.documentElement.classList.contains("embed")) app.insertAdjacentHTML("afterbegin", acctBar());
   $("cur").style.display = "none";
   scrollTo(0, 0);
 }

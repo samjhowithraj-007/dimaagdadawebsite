@@ -146,6 +146,7 @@ footer .soc a{width:38px;height:38px;border:1px solid rgba(255,244,213,.4);backg
 .bookhero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}.bookhero img.cov{width:100%;height:auto;border-radius:10px;box-shadow:var(--shadow)}.ticks{padding-left:20px}.pricebox{position:relative;padding:16px;border-radius:16px;background:var(--bg2);border:2px dashed var(--accent)}.pricebox .price s{opacity:.6}.pricebox .both{font-size:14px;margin:4px 0 10px;color:var(--muted)}.pricebox .mascot{float:right;width:96px;height:auto;margin:0 0 8px 8px}.chip2{display:inline-block;background:var(--yellow);color:#3c1f5c;font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px}.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.pcard{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.pcard span{display:block;color:var(--muted)}@media (max-width:760px){.bookhero,.jzcard{grid-template-columns:minmax(0,1fr)}}
 .hf{position:relative}.hchips{position:absolute;inset:0;pointer-events:none}.hc{pointer-events:auto;position:absolute;background:var(--yellow);color:#3c1f5c;font:800 13px var(--body);padding:6px 12px;border-radius:99px;box-shadow:0 3px 0 var(--yellow-edge);text-decoration:none;animation:hbob 3.2s ease-in-out infinite}.hc i{display:none;position:absolute;left:50%;top:115%;transform:translateX(-50%);width:max-content;max-width:180px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:600 12.5px var(--body);font-style:normal;z-index:5;box-shadow:var(--shadow)}.hc:hover i,.hc:focus-visible i{display:block}.hc1{left:2%;top:8%}.hc2{right:2%;top:6%;animation-delay:.5s}.hc3{left:0;bottom:30%;animation-delay:1s}.hc4{right:0;bottom:34%;animation-delay:1.5s}.hc5{right:8%;bottom:6%;animation-delay:2s}@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.hc{animation:none}}@media (max-width:760px){.hc{font-size:12px;padding:5px 10px}.hc i{display:none!important}}
 .gf{width:100%;border:0;min-height:520px;border-radius:16px;background:#0f181b;display:block}
+.gf[data-min]{min-height:0}
 .cb-fab{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;background:var(--yellow);color:#3c1f5c;border:0;border-radius:99px;padding:10px 16px 10px 10px;font:800 15px var(--body);box-shadow:0 4px 0 var(--yellow-edge),0 8px 20px rgba(0,0,0,.25);cursor:pointer}
 .cb-fab img{width:30px;height:30px;border-radius:50%}
 .cb-panel{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100svh - 28px));display:none;flex-direction:column;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
@@ -251,6 +252,17 @@ footer .fine,footer .cols{font-size:14px}
 .inc li::before{content:"\2713";flex:none;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#3c1f5c;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
 @media (max-width:600px){.bar .install-x{display:none}.bar .install{padding:0 10px}.bar .row{gap:6px}.brand b{font-size:15px}}
 @media (max-width:440px){.brand span{display:none}}
+
+.clubhero{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center;margin:4px 0 10px}
+.clubhero p{margin:0 0 10px}.clubhero img{width:110px;height:auto;justify-self:end}
+.prevgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.prev{position:relative;display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;padding-bottom:12px}
+.prev img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.prev b{display:block;padding:10px 14px 0}.prev small{display:block;padding:2px 14px 0;color:var(--muted)}
+.prev .tag{position:absolute;left:10px;top:10px;font:800 12px var(--body);background:#d9f5e5;color:#0b5a32;padding:3px 10px;border-radius:99px}
+.prev .tag.club{background:var(--yellow);color:#3c1f5c}
+.planbox{border:2px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card)}.planbox summary{cursor:pointer;font-weight:800}
+@media (max-width:480px){.clubhero{grid-template-columns:minmax(0,1fr) 84px}.clubhero img{width:84px}}
 </style>
 <link rel="stylesheet" href="books.css?v=4">
 </head>
@@ -373,7 +385,7 @@ const frame = (src, title, lead) => `<h1>${title}</h1>${lead ? `<p class="lead">
 function fitFrame(){
   clearInterval(window.__gfT);
   const f = document.getElementById("gf"); if (!f) return;
-  const fit = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0, 520) + "px"; } catch (e) {} };
+  const fit = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0, +(f.dataset.min || 520)) + "px"; } catch (e) {} };
   f.addEventListener("load", fit); window.__gfT = setInterval(() => { if (!document.getElementById("gf")) clearInterval(window.__gfT); else fit(); }, 700);
 }
 const MERCH = [
@@ -427,10 +439,19 @@ const VIEWS = {
 
   jigsaw: () => jigsawPage(),
 
-  club: () => `<h1>Dada Club</h1><p class="lead">More jigsaw scenes, kept with your account.</p>
-    <section class="sec"><h2>Included today</h2><ul class="inc"><li>Every Club jigsaw scene in the app. The free plan keeps 3 scenes, the daily puzzle and one free Club puzzle every week.</li><li>Your plan stays with your account: log in with your email on any phone or laptop.</li></ul><p class="note">A grown-up confirms every purchase.</p></section>
-    <iframe class="gf" id="gf" src="play/?embed=1#/club" title="Dada Club plans"></iframe>
-    <section class="sec"><h2>Planned, not included yet</h2><p class="note">These are ideas we are working on. No plan includes them today, and none is a reason to buy now.</p><ul class="planned"><li>More Club scenes added over time</li><li>Dada video classes</li><li>Printable workbooks</li><li>10% off in the Shop</li><li>Up to 4 people with separate profiles and progress (Family)</li><li>Dada Pass: the full puzzle archive with step-by-step solutions</li></ul></section>`,
+  club: () => `<h1>Dada Club</h1><p class="lead">More puzzles, more jigsaws.</p>
+    <section class="clubhero"><div><p>Open every Club jigsaw scene and keep it with your account. Free games and the daily puzzle stay free for everyone.</p><p><button class="btn" type="button" data-scroll="club-plan">Explore membership</button> <a class="bk-link" href="#play">Try a free game →</a></p></div><img src="img/dada-3d.webp" alt="Dimaag Dada" width="120" height="208"></section>
+    <section class="sec"><h2>What you can play</h2><div class="prevgrid">
+      <a class="prev" href="#scenes"><img src="play/scenes/iron-pillar-sm.webp" alt="Jigsaw scene: Delhi's Iron Pillar" width="480" height="360" loading="lazy"><span class="tag club">Club</span><b>Jigsaw scenes</b><small>Every Club scene, at 12, 24 or 48 pieces</small></a>
+      <a class="prev" href="#ludo"><img src="play/img/ludo.webp" alt="Dada Ludo board game" width="512" height="382" loading="lazy"><span class="tag">Free</span><b>Board games</b><small>Ludo, Chess and Snakes &amp; Sums</small></a>
+      <a class="prev" href="#daily"><img src="play/img/learn.webp" alt="Daily puzzle" width="512" height="382" loading="lazy"><span class="tag">Free</span><b>Daily puzzle</b><small>A new puzzle every day</small></a></div></section>
+    <section class="sec" id="club-plan"><h2>Your membership</h2>
+    <iframe class="gf" id="gf" data-min="240" src="play/?embed=1#/club" title="Dada Club membership"></iframe></section>
+    <section class="sec"><h2>Quick answers</h2><div class="bk-faq">
+      <details><summary>What is included?</summary><p>Every Club jigsaw scene in the app today. Free games, the daily puzzle and the free scenes stay free for everyone. Features marked planned are not part of any plan yet.</p></details>
+      <details><summary>How is this different from a Game Pack?</summary><p>A Game Pack is a one-time purchase. Dada Club is a membership that renews every month or year until you cancel. See <a href="#packs">Game Packs</a> for what a pack holds.</p></details>
+      <details><summary>What happens when I cancel?</summary><p>Our Terms say you can cancel any time and keep access until the end of the period you paid for. Details are in the <a href="play/terms.html">Terms</a> and <a href="play/refund.html">Refunds</a> pages.</p></details></div></section>
+    <details class="sec planbox"><summary>Planned, not included yet</summary><ul class="planned"><li>More Club scenes added over time</li><li>Dada video classes</li><li>Printable workbooks</li><li>10% off in the Shop</li><li>Up to 4 people with separate profiles and progress (Family)</li><li>Dada Pass: the full puzzle archive with step-by-step solutions</li></ul></details>`,
 
   community: () => `<h1>Community</h1><p class="lead">Reviewed family challenges, Ask Dada submissions and topic voting. Coming later.</p><p><a class="btn" href="#club">See the Dada Club</a></p>`,
 
