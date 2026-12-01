@@ -415,7 +415,7 @@ function layout(){
 }
 function place(p){
   const { pw, ph, pad, BW, BH, tray } = G;
-  p.x = p.done ? p.c * pw : p.ux != null ? p.ux * BW : p.fx * (BW - pw);
+  p.x = p.done ? p.c * pw : p.ux != null ? p.ux * BW : pad + p.fx * Math.max(0, BW - pw - 2 * pad);   // keep the knobs inside the board width
   p.y = p.done ? p.r * ph : p.uy != null ? p.uy * BW : BH + 34 + p.fy * (tray - ph - 22);
   p.el.style.left = (p.x - pad) + "px"; p.el.style.top = (p.y - pad) + "px"; p.el.style.zIndex = p.done ? 1 : (p.zi || 2);
 }
