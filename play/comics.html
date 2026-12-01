@@ -81,7 +81,7 @@ const EPS = [{
       after: [{ who: "CHIKLU", t: "Puzzle books! And a gold medal for each of us!", s: "l" }, { who: "DADA", t: "The real treasure is a sharp mind. Shabash, champions!", s: "r" }],
       clue: { q: "The lock riddle: \"I have hands but I never clap.\" What am I?", o: ["CLOCK", "GLOVE", "TREE", "ROBOT"], a: "CLOCK", why: "A clock has hands that never clap! The box pops open." } }
   ]
-}, { id: "trail-2", t: "The Secret Train", n: "Episode 2", cover: "img/train-journey-sm.webp", soon: true }];
+}, { id: "trail-2", t: "The Secret Train", n: "Episode 2", cover: "scenes/train-journey-sm.webp", soon: true }];
 
 const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };

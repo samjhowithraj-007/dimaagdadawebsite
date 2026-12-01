@@ -485,7 +485,7 @@ function render(){
   else if (a === "read") { document.title = "Read & Watch · Dimaag Dada"; app.innerHTML = readTab() + footer(); setTab("read"); }
   else if (a === "club" || a === "shop") { const emb = document.documentElement.classList.contains("embed"); fixedCat = (a === "shop" && id && PRODUCTS.some(p => p.cat === id)) ? id : null; if (fixedCat) shopCat = fixedCat;
     if (emb && a === "club") { document.title = "Dada Club · Dimaag Dada"; app.innerHTML = clubTab() + footer(); }
-    else if (emb && a === "shop") { document.title = "Dada Shop · Dimaag Dada"; app.innerHTML = '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>' + shopTab() + footer(); }
+    else if (emb && a === "shop") { document.title = "Dada Shop · Dimaag Dada"; app.innerHTML = (fixedCat ? "" : '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>') + shopTab() + footer(); }
     else { document.title = "Club & Shop · Dimaag Dada"; app.innerHTML = clubTab() + '<div class="sec" id="shop"><h3>Dada Shop</h3><span>Books · digital · stationery</span></div>' + shopTab() + footer(); }
     setTab("club"); }
   else { if (a === "learn") { location.hash = "#/"; return; } document.title = "Dimaag Dada · Play, Read, Club"; app.innerHTML = playTab() + footer(); setTab("play"); }

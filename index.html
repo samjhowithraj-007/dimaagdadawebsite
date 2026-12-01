@@ -446,6 +446,7 @@ const app = document.getElementById("app");
 function render(){
   let r = (location.hash || "#home").slice(1).split("?")[0], slug = null;
   if (r === "channels" || r === "club") r = "community";
+  if (r === "puzzles") r = "daily"; if (r === "games") r = "play";
   if (r.indexOf("book/") === 0) { slug = r.slice(5); r = "book"; }
   if (slug === "reasoning-samjho") { location.replace("#book/logical-reasoning-made-simple"); return; }   // old name of the book
   if (!VIEWS[r]) r = "home";
