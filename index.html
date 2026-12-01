@@ -72,7 +72,7 @@ header.bar{position:sticky;top:0;z-index:50;background:var(--bar);color:var(--ba
 @keyframes pop{0%{box-shadow:0 0 0 0 rgba(255,205,68,.8);transform:scale(1)}30%{transform:scale(1.07)}100%{box-shadow:0 0 0 10px rgba(255,205,68,0);transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.install{animation:none}html{scroll-behavior:auto}}
 @media (display-mode:standalone){.install{display:none!important}}
-@media (max-width:420px){.install-x{display:none}}
+
 nav.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{flex:none;color:var(--bar-ink);text-decoration:none;font-weight:700;font-size:14px;padding:6px 13px;border-radius:99px;border:1px solid transparent}
@@ -238,6 +238,19 @@ footer .fine,footer .cols{font-size:14px}
   .brand small{display:none}
   .bar .row{padding:6px 12px}
 }
+
+.bar .install{background:transparent;border:2px solid var(--bar-ink);color:var(--bar-ink);animation:none;height:34px;padding:0 12px;gap:6px;font:700 13px var(--body)}
+.bar .install svg{width:16px;height:16px;flex:none}
+.bar .install:hover{background:rgba(255,244,213,.14)}
+.bar .install[hidden]{display:none}
+.planned{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.planned li{display:flex;gap:10px;color:var(--muted)}
+.planned li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:2px dashed var(--muted)}
+.inc{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.inc li{display:flex;gap:10px}
+.inc li::before{content:"\2713";flex:none;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#3c1f5c;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+@media (max-width:600px){.bar .install-x{display:none}.bar .install{padding:0 10px}.bar .row{gap:6px}.brand b{font-size:15px}}
+@media (max-width:440px){.brand span{display:none}}
 </style>
 <link rel="stylesheet" href="books.css?v=4">
 </head>
@@ -248,6 +261,7 @@ footer .fine,footer .cols{font-size:14px}
     <a class="brand" href="#home" aria-label="Dimaag Dada home"><img src="img/icon-192.png" alt="" width="32" height="32"><span><b>Dimaag Dada</b><small>Think first, then speak</small></span></a>
     <nav class="tabs" id="tabs" aria-label="Main"></nav>
     <span class="sp"></span>
+    <button class="install" id="install" type="button" aria-label="Install the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="install-w">Install</span><span class="install-x"> app</span></button>
     <button class="acct" id="acct" type="button" aria-label="Log in or register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg><span class="t" id="acctt">Log in</span></button>
     <button class="ib cartbtn" id="cartbtn" type="button" aria-label="Cart, empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3.5H5l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 8H6.2"/></svg><span class="cartn" id="cartn" hidden>0</span></button>
     <button class="ib menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -255,7 +269,6 @@ footer .fine,footer .cols{font-size:14px}
       <div class="mm-main" id="mmmain"></div>
       <div id="mmmore"></div>
       <hr>
-      <button class="install" id="install" type="button" aria-label="Install the app"><img src="img/icon-192.png" alt="" width="22" height="22"><span class="install-w">Install app</span></button>
       <button class="mmrow" id="theme" type="button" aria-label="Switch light or dark theme">☾ Light / dark theme</button>
     </div>
   </div>
@@ -264,13 +277,13 @@ footer .fine,footer .cols{font-size:14px}
 <footer>
   <div class="wrap" style="text-align:center">
     <ul class="soc" id="foot-soc" style="justify-content:center"></ul>
-    <ul class="flinks"><li><a href="#about">About</a></li><li><a href="mailto:samjhowithraj@gmail.com">Contact</a></li><li><a href="#community">Help</a></li><li><a href="#privacy">Privacy</a></li><li><a href="play/terms.html">Terms</a></li></ul>
+    <ul class="flinks"><li><a href="#about">About</a></li><li><a href="mailto:samjhowithraj@gmail.com">Contact</a></li><li><a href="#about">Help</a></li><li><a href="#privacy">Privacy</a></li><li><a href="play/terms.html">Terms</a></li></ul>
     <p class="fine">No ads · No tracking · All stories and puzzles are original. A <a href="https://www.techsamjhoraj.com/" rel="noopener">Samjho with Raj</a> channel. © Dimaag Dada</p>
   </div>
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=8"></script>
+<script src="books.js?v=9"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -381,7 +394,7 @@ const VIEWS = {
     <section class="sec"><h2>Pick your adventure</h2><div class="grid">${TILES.map(gtile).join("")}</div><p class="note">The games are on the <a href="#play">Play</a> page.</p></section>
     <section class="sec two"><div class="card"><p class="eyebrow">New every day</p><h3>Puzzle archive</h3><p>Every puzzle video, one tap away. Think first, then watch Dada's trick.</p><a class="btn" href="#archive">Open the archive</a></div>
       <div class="card"><p class="eyebrow">For exam practice</p><h3>Logical Reasoning Made Simple</h3><p>A practical guide to solving reasoning puzzles, with 3 mock tests and worked answers. Good practice for school quizzes, interviews and competitive exams.</p><a class="btn" href="#books">About the book</a></div></section>
-    <section class="sec"><h2>Never miss a puzzle</h2><p>Follow Dada where you like. WhatsApp and Telegram get the same channel updates.</p><ul class="soc">${socialHtml()}</ul><a class="btn ghost" href="#community">All channels</a></section>${signup("Get a note when a new Dada book or game is ready")}`,
+    <section class="sec"><h2>Never miss a puzzle</h2><p>Follow Dada where you like. WhatsApp and Telegram get the same channel updates.</p><ul class="soc">${socialHtml()}</ul><a class="btn ghost" href="#about">All channels</a></section>${signup("Get a note when a new Dada book or game is ready")}`,
 
   daily: () => `<h1>Daily puzzle</h1><p class="lead">One original puzzle a day. Think first, then peek.</p>${puzzleCard(dayOff)}
     <p><button class="btn ghost" type="button" data-act="prev">← Earlier puzzle</button>${dayOff < 0 ? '<button class="btn ghost" type="button" data-act="next">Later puzzle →</button><button class="btn" type="button" data-act="today">Back to today</button>' : ""}</p>
@@ -401,7 +414,7 @@ const VIEWS = {
   chess: () => frame("play/chess.html?embed=1", "Botu Chess"),
   comics: () => frame("play/comics.html?embed=1", "Dada Comics"),
   shop: () => `<h1>Shop</h1><p class="lead">Little discoveries. Big ideas.</p>` + DDBOOK.grid() + signup("Tell me when a new book arrives"),
-  packs: () => frame("play/?embed=1#/shop/Digital", "Game packs", "Extra jigsaw scenes for your collection. Looking for the Club plans? <a href=\"#community\">See the Dada Club</a>."),
+  packs: () => frame("play/?embed=1#/shop/Digital", "Game Packs", "Extra jigsaw scenes for your collection. Looking for the Club plans? <a href=\"#club\">See the Dada Club</a>."),
   merch: () => `<h1>Merchandise</h1><p class="lead">Printed things from Dada's world. They are on the way.</p><div class="bk"><div class="bk-grid merch">${MERCH.map(m => `<article class="bk-card"><span class="im"><img src="${m[1]}" alt="" loading="lazy" width="480" height="360"></span><div class="bd"><h3>${m[0]}</h3><p class="bk-meta">${m[2]}</p><div class="bk-price"><span class="bk-pn">Coming soon</span></div><div class="bk-row"><a class="btn ghost sm" href="${SOCIAL[4].u}" rel="noopener">Get notified</a></div></div></article>`).join("")}</div></div>`,
 
   stories: () => `<h1>Dada's stories</h1><p class="lead">3D cartoon adventures with Dada and his grandchildren, Anna and Chiklu. Puzzles are hidden inside every story.</p>
@@ -414,21 +427,23 @@ const VIEWS = {
 
   jigsaw: () => jigsawPage(),
 
-  community: () => `<h1>Community</h1><p class="lead">Join the Dimaag Dada community. Everything free stays free. The Dada Club gives you more puzzles and games, and you can follow Dada anywhere.</p>
-    <section class="sec"><p class="eyebrow">Join Dada World</p><h2>Dada Club plans</h2><p class="note">The free plan keeps 3 jigsaw scenes, the daily puzzle and one free Club puzzle every week. A grown-up confirms every purchase.</p>
-    <iframe class="gf" id="gf" src="play/?embed=1#/club" title="Dada Club plans"></iframe></section>
-    <section class="sec"><p class="eyebrow">Follow and chat</p><h2>Join Dada everywhere</h2><p class="lead">Pick your favourite place. WhatsApp and Telegram bring the channel updates straight to your phone.</p>
-    <ul class="soc">${socialHtml()}</ul>
-    <div class="pair sec"><div class="qr"><img src="img/qr-whatsapp.png" alt="QR code for the Dimaag Dada WhatsApp channel" width="92" height="92" loading="lazy"><div><h3>WhatsApp channel</h3><a href="https://whatsapp.com/channel/0029VbE8BVH9RZAONaXhOl28" rel="noopener">Open the channel</a></div></div>
-    <div class="qr"><img src="img/qr-telegram.png" alt="QR code for the Dimaag Dada Telegram channel" width="92" height="92" loading="lazy"><div><h3>Telegram channel</h3><a href="https://t.me/dimaagdada" rel="noopener">Open the channel</a></div></div></div>
-    <p class="note">X is shared with Samjho with Raj, so it shows all three channels.</p></section>${signup("Get a note when something new arrives")}`,
+  club: () => `<h1>Dada Club</h1><p class="lead">More jigsaw scenes, kept with your account.</p>
+    <section class="sec"><h2>Included today</h2><ul class="inc"><li>Every Club jigsaw scene in the app. The free plan keeps 3 scenes, the daily puzzle and one free Club puzzle every week.</li><li>Your plan stays with your account: log in with your email on any phone or laptop.</li></ul><p class="note">A grown-up confirms every purchase.</p></section>
+    <iframe class="gf" id="gf" src="play/?embed=1#/club" title="Dada Club plans"></iframe>
+    <section class="sec"><h2>Planned, not included yet</h2><p class="note">These are ideas we are working on. No plan includes them today, and none is a reason to buy now.</p><ul class="planned"><li>More Club scenes added over time</li><li>Dada video classes</li><li>Printable workbooks</li><li>10% off in the Shop</li><li>Up to 4 people with separate profiles and progress (Family)</li><li>Dada Pass: the full puzzle archive with step-by-step solutions</li></ul></section>`,
+
+  community: () => `<h1>Community</h1><p class="lead">Reviewed family challenges, Ask Dada submissions and topic voting. Coming later.</p><p><a class="btn" href="#club">See the Dada Club</a></p>`,
 
   about: () => `<div class="prose"><h1>About Dimaag Dada</h1>
     <p>Dimaag Dada (“Dada” means grandfather) is a 3D cartoon grandfather who loves puzzles. His motto: <b>“Wait! Think first, then speak.”</b></p>
     <p>Every video asks one question. You get time to think before Dada shows the trick, so you learn how to solve the next one yourself. The puzzles help with school quizzes, interviews and competitive exams, and they are fun for everyone.</p>
     <h2>The cast</h2><ul><li><b>Dimaag Dada</b>: bald, white tufts, moustache and round black glasses.</li><li><b>Anna</b> (9): ponytail, coral dungarees and round glasses.</li><li><b>Chiklu</b> (7): spiky hair, blue hoodie and round glasses.</li></ul>
     <p>All stories and puzzles are original. The channel is made by Raj, who also runs <a href="https://www.techsamjhoraj.com/" rel="noopener">Tech Samjho Raj</a> and <a href="https://www.paisasamjhoraj.com/" rel="noopener">Paisa Samjho Raj</a>. Some pictures and clips are made with AI tools, and we say so on the videos that use them.</p>
-    <h2>Contact</h2><p>Write to <a href="mailto:samjhowithraj@gmail.com">samjhowithraj@gmail.com</a>.</p></div>`,
+    <h2>Contact</h2><p>Write to <a href="mailto:samjhowithraj@gmail.com">samjhowithraj@gmail.com</a>.</p><section class="sec" id="follow"><p class="eyebrow">Follow and chat</p><h2>Join Dada everywhere</h2><p class="lead">Pick your favourite place. WhatsApp and Telegram bring the channel updates straight to your phone.</p>
+    <ul class="soc">${socialHtml()}</ul>
+    <div class="pair sec"><div class="qr"><img src="img/qr-whatsapp.png" alt="QR code for the Dimaag Dada WhatsApp channel" width="92" height="92" loading="lazy"><div><h3>WhatsApp channel</h3><a href="https://whatsapp.com/channel/0029VbE8BVH9RZAONaXhOl28" rel="noopener">Open the channel</a></div></div>
+    <div class="qr"><img src="img/qr-telegram.png" alt="QR code for the Dimaag Dada Telegram channel" width="92" height="92" loading="lazy"><div><h3>Telegram channel</h3><a href="https://t.me/dimaagdada" rel="noopener">Open the channel</a></div></div></div>
+    <p class="note">X is shared with Samjho with Raj, so it shows all three channels.</p></section></div>`,
 
   privacy: () => `<div class="prose"><h1>Privacy</h1>
     <ul><li>You do not need an account to use this site.</li><li>The site uses your browser's own storage only to remember your light or dark choice and to work offline. Nothing is sent to us.</li><li>There are no ads, no analytics and no tracking cookies.</li><li>This site is hosted on GitHub Pages, which keeps ordinary server logs.</li><li>Links to YouTube, Instagram, Facebook, X, WhatsApp, Telegram and our other sites take you to places with their own privacy rules.</li></ul>
@@ -437,15 +452,17 @@ const VIEWS = {
 };
 const TITLES = { jigsaw:"Free online jigsaw · Dimaag Dada", home:"Dimaag Dada · Think first, then speak", daily:"Daily puzzle · Dimaag Dada", archive:"Puzzle archive · Dimaag Dada", play:"Play · Dimaag Dada", scenes:"Jigsaw scenes · Dimaag Dada", snakes:"Snakes & Sums · Dimaag Dada", ludo:"Dada Ludo · Dimaag Dada", chess:"Botu Chess · Dimaag Dada", comics:"Dada Comics · Dimaag Dada", shop:"Shop and Club · Dimaag Dada", stories:"Stories · Dimaag Dada", books:"Books · Dimaag Dada", community:"Community · Dimaag Dada", club:"Dada Club · Dimaag Dada", about:"About · Dimaag Dada", privacy:"Privacy · Dimaag Dada" };
 const MAIN = [["home", "Home", "#home"], ["puzzles", "Puzzles", "#daily"], ["games", "Games", "#play"], ["stories", "Stories", "#stories"], ["shop", "Shop", "#shop"]];
-const MORE = [["community", "Community"], ["about", "About"]];
-const SEC = { home: "home", daily: "puzzles", archive: "puzzles", play: "games", scenes: "games", jigsaw: "games", snakes: "games", ludo: "games", chess: "games", stories: "stories", comics: "stories", shop: "shop", books: "shop", book: "shop", packs: "shop", merch: "shop", community: "more", about: "more", privacy: "more" };
-const SUB = { puzzles: [["daily", "Daily puzzle"], ["archive", "Archive"]], games: [["play", "All games"], ["scenes", "Jigsaw scenes"], ["jigsaw", "Free jigsaw"], ["snakes", "Snakes & Sums"], ["ludo", "Ludo"], ["chess", "Chess"]], stories: [["stories", "Videos"], ["comics", "Comics"]], shop: [["shop", "Books"], ["packs", "Game packs"], ["merch", "Merchandise"]], more: [["community", "Community"], ["about", "About"]] };
-Object.assign(TITLES, { shop: "Shop \u00B7 Dimaag Dada", packs: "Game packs \u00B7 Dimaag Dada", merch: "Merchandise \u00B7 Dimaag Dada" });
+const COMMUNITY_READY = false;   // flip to true when family challenges, Ask Dada submissions and topic voting are live: the link then appears in More
+const MORE = COMMUNITY_READY ? [["community", "Community"], ["about", "About"]] : [["about", "About"]];
+const SEC = { home: "home", daily: "puzzles", archive: "puzzles", play: "games", scenes: "games", jigsaw: "games", snakes: "games", ludo: "games", chess: "games", stories: "stories", comics: "stories", shop: "shop", books: "shop", book: "shop", packs: "shop", merch: "shop", community: "more", about: "more", privacy: "more", club: "shop" };
+const SUB = { puzzles: [["daily", "Daily puzzle"], ["archive", "Archive"]], games: [["play", "All games"], ["scenes", "Jigsaw scenes"], ["jigsaw", "Free jigsaw"], ["snakes", "Snakes & Sums"], ["ludo", "Ludo"], ["chess", "Chess"]], stories: [["stories", "Videos"], ["comics", "Comics"]], shop: [["shop", "Books"], ["packs", "Game Packs"], ["merch", "Merchandise"], ["club", "Dada Club"]] };
+Object.assign(TITLES, { club: "Dada Club \u00B7 Dimaag Dada", community: "Community \u00B7 Dimaag Dada", shop: "Shop \u00B7 Dimaag Dada", packs: "Game Packs \u00B7 Dimaag Dada", merch: "Merchandise \u00B7 Dimaag Dada" });
 
 const app = document.getElementById("app");
 function render(){
   let r = (location.hash || "#home").slice(1).split("?")[0], slug = null;
-  if (r === "channels" || r === "club") r = "community";
+  if (r === "channels") r = "community";
+  if (r === "community" && !COMMUNITY_READY) { location.replace("#club"); return; }   // old membership links (#community, #club) land on Shop > Dada Club
   if (r === "puzzles") r = "daily"; if (r === "games") r = "play";
   if (r.indexOf("book/") === 0) { slug = r.slice(5); r = "book"; }
   if (slug === "reasoning-samjho") { location.replace("#book/logical-reasoning-made-simple"); return; }   // old name of the book
@@ -649,12 +666,12 @@ const DADA = {
     [["video","videos","watch","youtube","short","shorts","archive","story","stories","long"], () => ({ text: 'Every puzzle video is in the <a href="#archive">archive</a>, and the cartoon adventures are in <a href="#stories">Stories</a>. Or go straight to <a href="' + YT + '" rel="noopener">YouTube</a>.', chips: ["Join channels"] })],
     [["game","games","play","ludo","chess","jigsaw","puzzle game","snakes","comic","comics","world","shop"], () => ({ text: 'Play the <a href="#jigsaw">free jigsaw</a> or see everything on the <a href="#play">Play</a> page: snakes and sums, ludo, chess and comics. Books and the Dada Club are in the <a href="#shop">Shop</a>.', chips: ["Today's puzzle"] })],
     [["book","books","reasoning","logical","buy"], () => ({ text: 'The puzzle book is <b>Logical Reasoning Made Simple</b>: a practical guide to solving reasoning puzzles, with 3 mock tests. <a href="#book/logical-reasoning-made-simple">See inside and buy</a>.', chips: ["Join channels"] })],
-    [["club","plan","plans","membership","subscription","price","prices"], () => ({ text: 'The <b>Dada Club</b> has plans from ₹99 a month (test-mode sample prices): more jigsaws and games, new scenes every month, and a family plan. See the <a href="#community">Community page</a> to compare and join. The free plan keeps 3 scenes and the daily puzzle.' })],
-    [["whatsapp","telegram","channel","channels","join","follow","instagram","facebook","insta"], () => ({ text: 'Follow Dada on <a href="' + YT + '" rel="noopener">YouTube</a>, Instagram and Facebook. WhatsApp and Telegram work as a pair: all links and QR codes are on the <a href="#community">Community page</a>.' })],
+    [["club","plan","plans","membership","subscription","price","prices"], () => ({ text: 'The <b>Dada Club</b> has plans from ₹99 a month (test-mode sample prices): every Club jigsaw scene, with a family plan too. See <a href="#club">Shop &gt; Dada Club</a> to compare and join. The free plan keeps 3 scenes and the daily puzzle.' })],
+    [["whatsapp","telegram","channel","channels","join","follow","instagram","facebook","insta"], () => ({ text: 'Follow Dada on <a href="' + YT + '" rel="noopener">YouTube</a>, Instagram and Facebook. WhatsApp and Telegram work as a pair: all links and QR codes are on the <a href="#about">About page</a>.' })],
     [["install","app","download","phone"], () => ({ text: 'Tap the <b>Install app</b> button at the top of the page. It adds Dimaag Dada to your home screen and works offline.' })],
     [["anna","chiklu","cast","who","dada","grandfather","glasses"], () => ({ text: 'Dimaag Dada is the wise grandfather. <b>Anna</b> (9) and <b>Chiklu</b> (7) are his grandchildren from the Netherlands. All three wear round black glasses! Read more on <a href="#about">About</a>.' })],
     [["exam","exams","competitive","school","quiz","interview","selection"], () => ({ text: "Dada's puzzles train careful thinking for school quizzes, interviews and competitive exams. Start with <a href=\"#daily\">today's puzzle</a>.", chips: ["Today's puzzle"] })],
-    [["email","newsletter","notify","subscribe","signup","sign"], () => ({ text: 'Use the sign-up box on the <a href="#home">home page</a> or <a href="#books">Books page</a>, or follow the <a href="#community">channels</a>.' })],
+    [["email","newsletter","notify","subscribe","signup","sign"], () => ({ text: 'Use the sign-up box on the <a href="#home">home page</a> or <a href="#books">Books page</a>, or follow the <a href="#about">channels</a>.' })],
     [["contact","write","mail","help"], () => ({ text: 'Write to <a href="mailto:samjhowithraj@gmail.com">samjhowithraj@gmail.com</a>.' })],
     [["privacy","tracking","cookies","data"], () => ({ text: 'No account, no ads, no tracking. Details on the <a href="#privacy">Privacy page</a>.' })],
     [["hello","hi","hey","namaste","hii"], () => ({ text: DADA.hello, chips: DADA.chips })],

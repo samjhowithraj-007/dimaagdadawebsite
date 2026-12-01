@@ -35,20 +35,20 @@ function priceHtml(b){
 }
 const pills = (b) => '<div class="bk-pills">' + (b.pills || []).map((p) => '<span class="bk-pill ' + p[0] + '">' + eh(p[1]) + "</span>").join("") + "</div>";
 function buyBtns(b, sm){
-  if (b.status !== "sale") return '<span class="btn off' + (sm ? " sm" : "") + '" aria-disabled="true">Coming soon</span><a class="bk-link" href="#community">Follow Dada to hear first</a>';
+  if (b.status !== "sale") return '<span class="btn off' + (sm ? " sm" : "") + '" aria-disabled="true">Coming soon</span><a class="bk-link" href="#about">Follow Dada to hear first</a>';
   return '<button class="btn' + (sm ? " sm" : "") + '" type="button" data-buynow="' + b.id + '">Buy now</button><button class="btn ghost' + (sm ? " sm" : "") + '" type="button" data-addcart="' + b.id + '">Add to cart</button>';
 }
 function card(b){
-  return '<article class="bk-card"><a class="im" href="' + (b.status === "sale" ? href(b) : "#community") + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">' + pills(b)
-    + '<h3><a href="' + (b.status === "sale" ? href(b) : "#community") + '">' + eh(b.title) + "</a></h3><p class=\"bk-meta\">" + (b.status === "sale" ? "289 pages · 16 chapters · 3 mock tests" : eh(b.lead)) + "</p>" + priceHtml(b)
+  return '<article class="bk-card"><a class="im" href="' + (b.status === "sale" ? href(b) : "#about") + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">' + pills(b)
+    + '<h3><a href="' + (b.status === "sale" ? href(b) : "#about") + '">' + eh(b.title) + "</a></h3><p class=\"bk-meta\">" + (b.status === "sale" ? "289 pages · 16 chapters · 3 mock tests" : eh(b.lead)) + "</p>" + priceHtml(b)
     + '<div class="bk-row">' + buyBtns(b, true) + (b.status === "sale" ? '<a class="bk-link" href="' + href(b) + '">See inside</a>' : "") + "</div></div></article>";
 }
 function shopCard(b){
-  const sale = b.status === "sale", h = sale ? href(b) : "#community";
+  const sale = b.status === "sale", h = sale ? href(b) : "#about";
   return '<article class="bk-card"><a class="im" href="' + h + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">'
     + '<h3><a href="' + h + '">' + eh(b.title) + '</a></h3><p class="bk-meta">' + eh(sale ? b.sub : b.lead) + '</p>'
     + '<div class="bk-price">' + (sale ? priceHtml(b) : '<span class="bk-pn">Coming soon</span>') + '</div>'
-    + '<div class="bk-row">' + (sale ? '<a class="btn sm" href="' + h + '">View book</a>' : '<a class="btn ghost sm" href="#community">Get notified</a>') + '</div></div></article>';
+    + '<div class="bk-row">' + (sale ? '<a class="btn sm" href="' + h + '">View book</a>' : '<a class="btn ghost sm" href="#about">Get notified</a>') + '</div></div></article>';
 }
 function grid(){ return '<div class="bk"><div class="bk-grid">' + BOOKS.map(shopCard).join("") + "</div></div>"; }
 function carousel(b){
@@ -75,7 +75,7 @@ function store(){
     + carousel(b)
     + '<section class="bk-sec"><h2>Why these books</h2><div class="bk-cols">' + b.why.map((w) => '<div class="bk-box"><h3>' + eh(w[0]) + "</h3><p>" + eh(w[1]) + "</p></div>").join("") + "</div></section>"
     + faq(b)
-    + '<p class="bk-meta" style="margin:18px 0">Want a note when the next book arrives? <a class="bk-link" href="#community">Join the channels or leave your email</a>.</p></div>';
+    + '<p class="bk-meta" style="margin:18px 0">Want a note when the next book arrives? <a class="bk-link" href="#about">Join the channels or leave your email</a>.</p></div>';
 }
 
 function product(slug){

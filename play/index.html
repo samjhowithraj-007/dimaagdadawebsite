@@ -66,6 +66,7 @@ main{max-width:1000px;margin:0 auto;padding:16px 16px 110px}
 .tier .top2{display:flex;justify-content:space-between;align-items:center}.tier h3{font-size:20px}
 .ribbon{font:800 10px var(--body);letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:999px;padding:4px 9px}
 .big{font:800 30px/1 var(--disp);font-variant-numeric:tabular-nums}.big small{font:600 12px var(--body);color:var(--muted)}
+.tier .plh{margin:6px 0 0;font:800 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.tier ul.pl li{color:var(--muted)}.tier ul.pl li::before{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%239fb4b6' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3C/svg%3E") center/16px no-repeat}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:#d6e2e2}
 .tier li{display:flex;gap:8px}.tier li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23052012' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
 .course{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
@@ -215,18 +216,18 @@ function readTab(){
   <div class="sec"><h3>Watch Dimaag Dada</h3><span>On YouTube</span></div>
   <div class="watch"><a href="https://www.youtube.com/@DimaagDada/videos" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/dada-thumbs.webp" alt="" loading="lazy"></a><div><b>▶ Dada's puzzle videos</b><small>Brain teasers, maths tricks and exam puzzles. Free to watch.</small><span class="wbtns"><a class="wb" href="https://www.youtube.com/@DimaagDada/videos" target="_blank" rel="noopener">Watch all videos</a><a class="wb alt" href="https://www.youtube.com/@DimaagDada?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></span></div></div>`;
 }
-function tierCard(n, k, list, best){
+function tierCard(n, k, list, best, planned){
   const v = val(k) * (yearly ? 10 : 1);
-  return `<div class="tier${best ? " best" : ""}"><div class="top2"><h3>${n}</h3>${best ? '<span class="ribbon">MOST POPULAR</span>' : ""}</div><div class="big">${money(v)} <small>+ tax / ${yearly ? "year" : "month"}</small></div><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>
+  return `<div class="tier${best ? " best" : ""}"><div class="top2"><h3>${n}</h3>${best ? '<span class="ribbon">MOST POPULAR</span>' : ""}</div><div class="big">${money(v)} <small>+ tax / ${yearly ? "year" : "month"}</small></div><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>${planned && planned.length ? `<p class="plh">Planned, not included yet</p><ul class="pl">${planned.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
   <button class="cta" type="button" data-pay="${(Math.round(v * 100))}" data-items="${k}:${yearly ? "y" : "m"}" data-what="${n} · ${yearly ? "yearly" : "monthly"}">Join ${n}</button></div>`;
 }
 function clubTab(){
-  return `<div class="hero" style="min-height:170px;background:linear-gradient(160deg,#2b1640,#10262a)"><img class="dada" src="img/dada-thumbs.webp" alt="Dimaag Dada giving a thumbs up" width="110" height="190" style="height:86%"><span class="eyebrow">Dada Club</span><h2>Every game. New puzzles every month.</h2><p>Cancel any time</p></div>
+  return `<div class="hero" style="min-height:170px;background:linear-gradient(160deg,#2b1640,#10262a)"><img class="dada" src="img/dada-thumbs.webp" alt="Dimaag Dada giving a thumbs up" width="110" height="190" style="height:86%"><span class="eyebrow">Dada Club</span><h2>Every Club jigsaw scene.</h2><p>Kept with your account</p></div>
   <div class="seg" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="${!yearly}">Monthly</button><button type="button" data-bill="y" aria-pressed="${yearly}">Yearly · 2 months free</button></div>
-  <div class="tiers">${tierCard("Club Play", "play", ["All jigsaws + board games", "New scenes every month", "No ads"])}${tierCard("Club Pro", "pro", ["Everything in Club Play", "Dada video classes (coming soon)", "Printable workbooks (coming soon)", "10% off in the Shop"], 1)}${tierCard("Family", "fam", ["Club Pro for up to 4 people", "Separate profiles + progress"])}</div>
+  <div class="tiers">${tierCard("Club Play", "play", ["Every Club jigsaw scene"], 0, ["More scenes added over time"])}${tierCard("Club Pro", "pro", ["Every Club jigsaw scene"], 1, ["Dada video classes", "Printable workbooks", "10% off in the Shop"])}${tierCard("Family", "fam", ["Every Club jigsaw scene"], 0, ["Up to 4 people", "Separate profiles and progress"])}</div>
   <div class="sec" id="pass"><h3>Dada Pass</h3><span>Coming soon</span></div>
   <div class="course"><div class="gx" style="background:linear-gradient(135deg,#7b3fd1,#ffcd44)">Pass</div><div style="min-width:0"><b style="font-size:15px">Dada Pass: every puzzle, fully solved</b><p>Today's puzzle stays free. The Pass opens the full puzzle archive with step-by-step Dada solutions, streaks, timed practice and a monthly PDF pack. Reasoning mock-test sets come too.</p><p>Prices will be announced at launch. No ads.</p><a class="cta off" style="padding:6px 12px;font-size:12px" href="${CONFIG.WHATSAPP}" target="_blank" rel="noopener">Tell me when it opens</a></div></div>
-  <p class="foot" style="margin-top:14px">Free plan: 3 scenes, 1 daily puzzle, 1 free Club puzzle every week.</p>${testNote()}`;
+  <p class="foot" style="margin-top:14px">Free plan: 3 scenes, 1 daily puzzle, 1 free Club puzzle every week. All three plans open the same Club scenes today; the extras marked planned are not part of any plan yet.</p>${testNote()}`;
 }
 function learnTab(){
   const C = [["Reasoning for exams", "Competitive exam reasoning · 20 lessons", "#19e6e6", "#3ddc84"], ["Vedic maths tricks", "Fast mental maths · 12 lessons", "#ffb904", "#ff7a59"], ["Puzzle solving", "Beginner to advanced · 15 lessons", "#ea4cf7", "#ffb904"]];

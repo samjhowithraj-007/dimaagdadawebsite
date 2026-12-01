@@ -1,7 +1,7 @@
 // Offline support for Dimaag Dada. Bump VERSION on any change to this file, index.html or the precache list.
-const VERSION = "v35";
+const VERSION = "v36";
 const CACHE = "dimaagdada-" + VERSION;
-const PRECACHE = ["./", "index.html", "books.css?v=4", "books.js?v=8", "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png", "img/hero.webp", "img/mark.webp"];
+const PRECACHE = ["./", "index.html", "books.css?v=4", "books.js?v=9", "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png", "img/hero.webp", "img/mark.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
