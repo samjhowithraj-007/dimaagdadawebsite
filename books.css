@@ -93,3 +93,5 @@ body.bk-sticky-on .cb-fab{bottom:calc(100px + env(safe-area-inset-bottom))}
   .bk-toc{columns:1}
 }
 @media (max-width:420px){.bk-trust{grid-template-columns:minmax(0,1fr)}.bk-p{font-size:24px}}
+.bk-price{margin:2px 0 4px;min-height:44px}
+.bk-card .bk-meta{flex:1}

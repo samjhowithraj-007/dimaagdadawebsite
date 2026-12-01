@@ -176,7 +176,7 @@ footer .soc a{width:38px;height:38px;border:1px solid rgba(255,244,213,.4);backg
 .acct span.t{overflow:hidden;text-overflow:ellipsis}
 .cartbtn{position:relative}.cartbtn svg,.acct svg{width:18px;height:18px;flex:none}
 .cartn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:99px;background:#e0334c;color:#fff;font:800 11px/19px var(--body);text-align:center;padding:0 4px}.cartn[hidden]{display:none}
-@media (max-width:480px){.install-x,.install-w{display:none}.install{padding:3px}.install img{width:30px;height:30px}.brand b{font-size:16px}.bar .row{gap:6px;padding:8px 10px}.ib{width:36px;height:36px}.acct{height:36px;padding:0 10px}}
+@media (max-width:480px){.brand b{font-size:16px}.bar .row{gap:6px;padding:8px 10px}.ib{width:36px;height:36px}.acct{height:36px;padding:0 10px}}
 dialog.dd{border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0;max-width:min(440px,calc(100vw - 24px));width:100%;font-size:15.5px;box-shadow:var(--shadow)}
 dialog.dd::backdrop{background:rgba(0,0,0,.55)}
 dialog.dd .in{padding:20px}
@@ -194,37 +194,83 @@ dialog#cartdlg{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:1
 dialog#cartdlg .in{overflow-y:auto;overflow-x:hidden;max-height:inherit}
 dialog.dd .line>div:first-child{min-width:0;overflow-wrap:anywhere}
 dialog.dd .line>div:last-child{white-space:nowrap;flex:none}
+
+/* ---- layout v2 (1 Dec 2026): one nav, section tabs, compact header, one scrollbar ---- */
+h1{font-size:clamp(26px,4.2vw,38px)}
+h2{font-size:clamp(21px,2.8vw,28px)}
+.hero h1{font-size:clamp(28px,4.6vw,44px)}
+.hero .lead{font-size:17px}
+.bar .row{padding:6px 16px;gap:10px;position:relative}
+.brand img{width:32px;height:32px}.brand b{font-size:18px}.brand small{font-size:11px;margin-top:1px}
+.bar nav.tabs{max-width:none;margin:0 0 0 14px;padding:0;overflow:visible;gap:4px;flex:none}
+.bar nav.tabs a,.bar nav.tabs .moreb{flex:none;color:var(--bar-ink);text-decoration:none;font:700 14px var(--body);padding:6px 13px;border-radius:99px;border:1px solid transparent;background:transparent;cursor:pointer}
+.bar nav.tabs .moreb:hover,.bar nav.tabs a:hover{border-color:rgba(255,244,213,.5)}
+.bar nav.tabs a[aria-current="page"],.bar nav.tabs .moreb[aria-current="true"]{background:var(--yellow);color:#3c1f5c}
+.menubtn{display:none}
+.mm{position:absolute;right:16px;top:calc(100% + 4px);width:min(290px,calc(100vw - 24px));background:var(--bar);border:1px solid rgba(255,244,213,.28);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.35);padding:8px;z-index:70}
+.mm[hidden]{display:none}
+.mm-main{display:none}
+.mm a,.mm .mmrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;color:var(--bar-ink);text-decoration:none;font:700 15px var(--body);background:none;border:0;cursor:pointer;text-align:left}
+.mm a:hover,.mm .mmrow:hover{background:rgba(255,244,213,.12)}
+.mm a[aria-current="page"]{background:var(--yellow);color:#3c1f5c}
+.mm hr{border:0;border-top:1px solid rgba(255,244,213,.2);margin:6px 0}
+.mm .install{animation:none;border-radius:10px;padding:10px 12px;gap:10px;font:700 15px var(--body);background:none;border:0;color:var(--bar-ink)}
+.mm .install[hidden]{display:none}
+.mm .install img{width:22px;height:22px}
+.acct{height:34px;padding:0 11px}.ib{width:34px;height:34px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.sub a{padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:700 14px var(--body)}
+.sub a:hover{border-color:var(--accent)}
+.sub a[aria-current="page"]{background:var(--yellow);border-color:var(--yellow-edge);color:#3c1f5c}
+main{padding-bottom:24px}
+.cb-fab{width:46px;height:46px;padding:0;gap:0;justify-content:center;font-size:0;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+.cb-fab img{width:36px;height:36px}
+footer .fine,footer .cols{font-size:14px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:10px 0;padding:0;list-style:none;font-weight:700}
+.bk-grid.merch .im{display:block;aspect-ratio:4/3}.bk-grid.merch .im img{object-fit:cover;width:100%;height:100%}
+.pill-soon{display:inline-block;font:800 12px var(--body);background:#fff0c2;color:#6a4a00;border:1px solid #f0d57a;padding:3px 10px;border-radius:99px}
+.bk-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.bk-card .im{aspect-ratio:3/4}
+@media (max-width:860px){
+  .bar nav.tabs{display:none}.menubtn{display:grid}
+  .mm{left:0;right:0;width:auto;top:100%;border-radius:0 0 14px 14px}
+  .mm-main{display:block}
+  .brand small{display:none}
+  .bar .row{padding:6px 12px}
+}
 </style>
-<link rel="stylesheet" href="books.css?v=3">
+<link rel="stylesheet" href="books.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="row">
-    <a class="brand" href="#home" aria-label="Dimaag Dada home"><img src="img/icon-192.png" alt="" width="38" height="38"><span><b>Dimaag Dada</b><small>Think first, then speak</small></span></a>
+    <a class="brand" href="#home" aria-label="Dimaag Dada home"><img src="img/icon-192.png" alt="" width="32" height="32"><span><b>Dimaag Dada</b><small>Think first, then speak</small></span></a>
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
     <span class="sp"></span>
-    <button class="install" id="install" type="button" aria-label="Install the app"><img src="img/icon-192.png" alt="" width="28" height="28"><span class="install-w">Install</span><span class="install-x"> app</span></button>
     <button class="acct" id="acct" type="button" aria-label="Log in or register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg><span class="t" id="acctt">Log in</span></button>
     <button class="ib cartbtn" id="cartbtn" type="button" aria-label="Cart, empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3.5H5l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 8H6.2"/></svg><span class="cartn" id="cartn" hidden>0</span></button>
-    <button class="ib" id="theme" type="button" aria-label="Switch light or dark theme" title="Light / dark">☾</button>
+    <button class="ib menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="mm" id="mm" hidden>
+      <div class="mm-main" id="mmmain"></div>
+      <div id="mmmore"></div>
+      <hr>
+      <button class="install" id="install" type="button" aria-label="Install the app"><img src="img/icon-192.png" alt="" width="22" height="22"><span class="install-w">Install app</span></button>
+      <button class="mmrow" id="theme" type="button" aria-label="Switch light or dark theme">☾ Light / dark theme</button>
+    </div>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Main"></nav>
 </header>
 <main id="main" tabindex="-1"><div class="wrap" id="app"></div></main>
 <footer>
-  <div class="wrap">
-    <div class="cols">
-      <div><h4>Dimaag Dada</h4><p style="margin:0;font-size:14px">A 3D cartoon grandfather with a puzzle for every day. Channel run by Raj (Samjho with Raj).</p><ul class="soc" id="foot-soc"></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="#daily">Daily puzzle</a></li><li><a href="#archive">Puzzle archive</a></li><li><a href="#play">Play</a></li><li><a href="#shop">Shop</a></li><li><a href="#stories">Stories</a></li><li><a href="#books">Books</a></li></ul></div>
-      <div><h4>Community</h4><ul><li><a href="#community">Community</a></li><li><a href="https://whatsapp.com/channel/0029VbE8BVH9RZAONaXhOl28" rel="noopener">WhatsApp channel</a></li><li><a href="https://t.me/dimaagdada" rel="noopener">Telegram channel</a></li></ul></div>
-      <div><h4>Samjho with Raj</h4><ul><li><a href="https://www.techsamjhoraj.com/" rel="noopener">Tech Samjho Raj</a></li><li><a href="https://www.paisasamjhoraj.com/" rel="noopener">Paisa Samjho Raj</a></li><li><a href="#about">About</a></li><li><a href="#privacy">Privacy</a></li></ul></div>
-    </div>
-    <p class="fine">No ads · No tracking · <a href="#privacy">Privacy</a> · All stories and puzzles are original.</p>
+  <div class="wrap" style="text-align:center">
+    <ul class="soc" id="foot-soc" style="justify-content:center"></ul>
+    <ul class="flinks"><li><a href="#about">About</a></li><li><a href="mailto:samjhowithraj@gmail.com">Contact</a></li><li><a href="#community">Help</a></li><li><a href="#privacy">Privacy</a></li><li><a href="play/terms.html">Terms</a></li></ul>
+    <p class="fine">No ads · No tracking · All stories and puzzles are original. A <a href="https://www.techsamjhoraj.com/" rel="noopener">Samjho with Raj</a> channel. © Dimaag Dada</p>
   </div>
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=7"></script>
+<script src="books.js?v=8"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -314,13 +360,17 @@ const frame = (src, title, lead) => `<h1>${title}</h1>${lead ? `<p class="lead">
 function fitFrame(){
   clearInterval(window.__gfT);
   const f = document.getElementById("gf"); if (!f) return;
-  if (/#\/(shop|club)/.test(f.getAttribute("src") || "")) {   // Shop and Community: a fixed-height window that scrolls inside, so sign-in and payment boxes always sit in view
-    const h = () => { f.style.height = Math.round(Math.max(480, Math.min(innerHeight * 0.86, 900))) + "px"; };
-    h(); window.__gfR && removeEventListener("resize", window.__gfR); window.__gfR = h; addEventListener("resize", h); return;
-  }
   const fit = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0, 520) + "px"; } catch (e) {} };
   f.addEventListener("load", fit); window.__gfT = setInterval(() => { if (!document.getElementById("gf")) clearInterval(window.__gfT); else fit(); }, 700);
 }
+const MERCH = [
+  ["Dada pencil set", "play/img/stationery.webp", "Printed pencils with Dada."],
+  ["\u201CThink first, then speak\u201D mug", "play/img/merch-mug.webp", "Ceramic, 330 ml."],
+  ["Dada sticker sheet", "play/img/merch-stickers.webp", "Pack of 6 die-cut vinyl stickers."],
+  ["Puzzle desk calendar 2027", "play/img/merch-calendar.webp", "A puzzle every week."],
+  ["Dada notebook", "play/img/merch-notebook.webp", "A5 kraft spiral, 160 ruled pages."],
+  ["Dada sticky notes", "play/img/merch-notes.webp", "100 sheets of small steps and big ideas."]
+];
 const VIEWS = {
   home: () => `<section class="hero"><div><p class="eyebrow">Dimaag Dada</p><h1>A puzzle for <em>every curious mind.</em></h1>
       <p class="lead">Meet Dimaag Dada, Anna and Chiklu. Puzzles, stories and games that make you stop, think and say “aha!”. Free, for everyone.</p>
@@ -342,7 +392,7 @@ const VIEWS = {
     <ul class="list" id="arch">${ARCHIVE.map(a => `<li data-k="${a.k}"><a class="item" href="${ytUrl(a.id, a.s)}" rel="noopener"><span class="d">${a.d}</span><span><b>${a.t}</b><small>${a.k === "puzzle" ? "Puzzle Short" : "Science Short"}</small></span><span class="go">Watch ▶</span></a></li>`).join("")}</ul>
     <p class="note">More videos are on the <a href="${YT}/shorts" rel="noopener">channel</a>. This list grows every day.</p>`,
 
-  play: () => `<h1>Play</h1><p class="lead">Free games from Dimaag Dada. They work on phones and laptops, and offline once opened.</p>
+  play: () => `<h1>Games</h1><p class="lead">Free games from Dimaag Dada. They work on phones and laptops, and offline once opened.</p>
     <div class="grid">${[["play/img/learn.webp","Daily puzzle","Think first, then peek","#daily"],["play/scenes/mystery-house-sm.webp","Jigsaw: Mystery House","12, 24 or 48 pieces","#jigsaw"],["play/scenes/school-trip-sm.webp","More jigsaw scenes","School trip, train journey, space lab and more","#scenes"],["play/img/snakes-sums.webp","Snakes &amp; Sums","Snakes, ladders and sums","#snakes"],["play/img/ludo.webp","Dada Ludo","2 to 4 players","#ludo"],["play/img/chess.webp","Botu Chess","Learn and play with Botu","#chess"],["play/img/comics-trail.webp","Dada Comics","The Puzzle Trail, read free","#comics"]].map(gtile).join("")}</div>`,
 
   scenes: () => frame("play/?embed=1#/", "Jigsaw scenes", "Pick a scene and put it together. A new free puzzle every day."),
@@ -350,14 +400,16 @@ const VIEWS = {
   ludo: () => frame("play/ludo.html?embed=1", "Dada Ludo"),
   chess: () => frame("play/chess.html?embed=1", "Botu Chess"),
   comics: () => frame("play/comics.html?embed=1", "Dada Comics"),
-  shop: () => frame("play/?embed=1#/shop", "Shop and Club", "Puzzle books, comics, stationery and the Dada Club."),
+  shop: () => `<h1>Shop</h1><p class="lead">Little discoveries. Big ideas.</p>` + DDBOOK.grid() + signup("Tell me when a new book arrives"),
+  packs: () => frame("play/?embed=1#/shop/Digital", "Game packs", "Extra jigsaw scenes for your collection. Looking for the Club plans? <a href=\"#community\">See the Dada Club</a>."),
+  merch: () => `<h1>Merchandise</h1><p class="lead">Printed things from Dada's world. They are on the way.</p><div class="bk"><div class="bk-grid merch">${MERCH.map(m => `<article class="bk-card"><span class="im"><img src="${m[1]}" alt="" loading="lazy" width="480" height="360"></span><div class="bd"><h3>${m[0]}</h3><p class="bk-meta">${m[2]}</p><div class="bk-price"><span class="bk-pn">Coming soon</span></div><div class="bk-row"><a class="btn ghost sm" href="${SOCIAL[4].u}" rel="noopener">Get notified</a></div></div></article>`).join("")}</div></div>`,
 
   stories: () => `<h1>Dada's stories</h1><p class="lead">3D cartoon adventures with Dada and his grandchildren, Anna and Chiklu. Puzzles are hidden inside every story.</p>
     <ul class="list">${LONGS.map(l => `<li><a class="item" href="${ytUrl(l.id, 0)}" rel="noopener"><img class="th" src="${l.im}" alt="" width="96" height="72" loading="lazy"><span class="d">${l.d}</span><span><b>${l.t}</b><small>${l.x}</small></span><span class="go">Watch ▶</span></a></li>`).join("")}</ul>
     <div class="card sec bkcard"><img src="play/img/comics-trail.webp" alt="" width="120" height="160" loading="lazy"><div><h3>Read Dada's comics</h3><p>Prefer reading? The Puzzle Trail is a free comic where you solve the clues with Anna and Chiklu.</p><a class="btn" href="#comics">Read the comic</a></div></div>
     <div class="card sec"><h3>Meet the cast</h3><p><b>Dimaag Dada</b> is the wise grandfather in India. <b>Anna</b> (9) and <b>Chiklu</b> (7) live in the Netherlands and visit him in the holidays. All three wear round black glasses, so they can see every clue.</p><img src="img/hero.webp" alt="Dimaag Dada, Anna and Chiklu" width="1005" height="698" loading="lazy" style="max-width:420px;width:100%"></div>`,
 
-  books: () => DDBOOK.store() + signup("Tell me when a new book arrives"),
+  books: () => VIEWS.shop(),
   book: (slug) => DDBOOK.product(slug),
 
   jigsaw: () => jigsawPage(),
@@ -384,7 +436,11 @@ const VIEWS = {
     <h2>Children</h2><p>Dada is made for families. We do not ask children for any personal details.</p></div>`
 };
 const TITLES = { jigsaw:"Free online jigsaw · Dimaag Dada", home:"Dimaag Dada · Think first, then speak", daily:"Daily puzzle · Dimaag Dada", archive:"Puzzle archive · Dimaag Dada", play:"Play · Dimaag Dada", scenes:"Jigsaw scenes · Dimaag Dada", snakes:"Snakes & Sums · Dimaag Dada", ludo:"Dada Ludo · Dimaag Dada", chess:"Botu Chess · Dimaag Dada", comics:"Dada Comics · Dimaag Dada", shop:"Shop and Club · Dimaag Dada", stories:"Stories · Dimaag Dada", books:"Books · Dimaag Dada", community:"Community · Dimaag Dada", club:"Dada Club · Dimaag Dada", about:"About · Dimaag Dada", privacy:"Privacy · Dimaag Dada" };
-const NAV = [["home","Home"],["daily","Daily puzzle"],["archive","Archive"],["play","Play"],["stories","Stories"],["books","Books"],["shop","Shop"],["community","Community"],["about","About"]];
+const MAIN = [["home", "Home", "#home"], ["puzzles", "Puzzles", "#daily"], ["games", "Games", "#play"], ["stories", "Stories", "#stories"], ["shop", "Shop", "#shop"]];
+const MORE = [["community", "Community"], ["about", "About"]];
+const SEC = { home: "home", daily: "puzzles", archive: "puzzles", play: "games", scenes: "games", jigsaw: "games", snakes: "games", ludo: "games", chess: "games", stories: "stories", comics: "stories", shop: "shop", books: "shop", book: "shop", packs: "shop", merch: "shop", community: "more", about: "more", privacy: "more" };
+const SUB = { puzzles: [["daily", "Daily puzzle"], ["archive", "Archive"]], games: [["play", "All games"], ["scenes", "Jigsaw scenes"], ["jigsaw", "Free jigsaw"], ["snakes", "Snakes & Sums"], ["ludo", "Ludo"], ["chess", "Chess"]], stories: [["stories", "Videos"], ["comics", "Comics"]], shop: [["shop", "Books"], ["packs", "Game packs"], ["merch", "Merchandise"]], more: [["community", "Community"], ["about", "About"]] };
+Object.assign(TITLES, { shop: "Shop \u00B7 Dimaag Dada", packs: "Game packs \u00B7 Dimaag Dada", merch: "Merchandise \u00B7 Dimaag Dada" });
 
 const app = document.getElementById("app");
 function render(){
@@ -393,15 +449,26 @@ function render(){
   if (r.indexOf("book/") === 0) { slug = r.slice(5); r = "book"; }
   if (slug === "reasoning-samjho") { location.replace("#book/logical-reasoning-made-simple"); return; }   // old name of the book
   if (!VIEWS[r]) r = "home";
-  app.innerHTML = VIEWS[r](slug);
+  const sec = SEC[r] || "home", sub = r !== "privacy" && SUB[sec], subCur = (r === "books" || r === "book") ? "shop" : r;
+  const subHtml = sub ? '<nav class="sub" aria-label="' + sec + ' sections">' + sub.map(([k, n]) => '<a href="#' + k + '"' + (k === subCur ? ' aria-current="page"' : "") + ">" + n + "</a>").join("") + "</nav>" : "", body = VIEWS[r](slug);
+  if (sec === "shop" && r !== "book") { const cut = body.indexOf("</p>") + 4; app.innerHTML = body.slice(0, cut) + subHtml + body.slice(cut); }   // Shop: heading and line first, then the Books / Game packs / Merchandise tabs
+  else app.innerHTML = subHtml + body;
   document.title = r === "book" ? "Logical Reasoning Made Simple \u00B7 Books \u00B7 Dimaag Dada" : TITLES[r];
   document.body.classList.toggle("bk-sticky-on", r === "book" && !!document.querySelector(".bk-sticky"));
-  document.getElementById("tabs").innerHTML = NAV.map(([k, n]) => `<a href="#${k}"${(k === r || (k === "books" && r === "book") || (k === "play" && ["scenes","snakes","ludo","chess","comics","jigsaw"].includes(r))) ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  document.getElementById("tabs").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("") + `<button class="moreb" id="morebtn" type="button" aria-haspopup="true" aria-expanded="false"${sec === "more" ? ' aria-current="true"' : ""}>More \u25BE</button>`;
+  document.getElementById("mmmain").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  document.getElementById("mmmore").innerHTML = MORE.map(([k, n]) => `<a href="#${k}"${k === r ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  menu(false);
   window.scrollTo(0, 0);
   document.getElementById("main").focus({ preventScroll: true });
   if (r === "jigsaw") setTimeout(() => startJigsaw());
   fitFrame();
 }
+const mm = document.getElementById("mm"), mbtn = document.getElementById("menubtn");
+function menu(open){ mm.hidden = !open; mbtn.setAttribute("aria-expanded", open ? "true" : "false"); const m = document.getElementById("morebtn"); if (m) m.setAttribute("aria-expanded", open ? "true" : "false"); }
+mbtn.addEventListener("click", () => menu(mm.hidden));
+document.addEventListener("click", e => { if (e.target.closest("#morebtn")) { menu(mm.hidden); return; } if (e.target.closest("#mm a")) { menu(false); return; } if (!e.target.closest("#mm") && !e.target.closest("#menubtn")) menu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 document.getElementById("foot-soc").innerHTML = socialHtml();
 addEventListener("hashchange", () => { dayOff = 0; render(); });
 app.addEventListener("click", e => {
@@ -599,7 +666,7 @@ function dadaReply(t){
   return { text: DADA.fallback, chips: DADA.chips };
 }
 (function askDada(){
-  const fab = document.createElement("button"); fab.className = "cb-fab"; fab.type = "button"; fab.setAttribute("aria-haspopup", "dialog");
+  const fab = document.createElement("button"); fab.className = "cb-fab"; fab.type = "button"; fab.setAttribute("aria-label", "Ask Dada"); fab.setAttribute("aria-haspopup", "dialog");
   fab.innerHTML = '<img src="img/icon-192.png" alt="" width="30" height="30">Ask Dada';
   const p = document.createElement("div"); p.className = "cb-panel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Ask Dada, an automated helper");
   p.innerHTML = '<div class="cb-head"><img src="img/icon-192.png" alt="" width="34" height="34"><div><b>Ask Dada</b><small>Automated helper, not AI</small></div><button type="button" aria-label="Close">✕</button></div><div class="cb-log" aria-live="polite"></div><div class="cb-chips"></div><form class="cb-form"><input type="text" aria-label="Your message" placeholder="Type a question…" autocomplete="off"><button type="submit">Send</button></form>';

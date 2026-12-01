@@ -43,6 +43,14 @@ function card(b){
     + '<h3><a href="' + (b.status === "sale" ? href(b) : "#community") + '">' + eh(b.title) + "</a></h3><p class=\"bk-meta\">" + (b.status === "sale" ? "289 pages · 16 chapters · 3 mock tests" : eh(b.lead)) + "</p>" + priceHtml(b)
     + '<div class="bk-row">' + buyBtns(b, true) + (b.status === "sale" ? '<a class="bk-link" href="' + href(b) + '">See inside</a>' : "") + "</div></div></article>";
 }
+function shopCard(b){
+  const sale = b.status === "sale", h = sale ? href(b) : "#community";
+  return '<article class="bk-card"><a class="im" href="' + h + '" aria-label="' + eh(b.title) + '"><img src="' + b.cover + '" alt="' + eh(b.title + " cover") + '" loading="lazy" width="300" height="400"></a><div class="bd">'
+    + '<h3><a href="' + h + '">' + eh(b.title) + '</a></h3><p class="bk-meta">' + eh(sale ? b.sub : b.lead) + '</p>'
+    + '<div class="bk-price">' + (sale ? priceHtml(b) : '<span class="bk-pn">Coming soon</span>') + '</div>'
+    + '<div class="bk-row">' + (sale ? '<a class="btn sm" href="' + h + '">View book</a>' : '<a class="btn ghost sm" href="#community">Get notified</a>') + '</div></div></article>';
+}
+function grid(){ return '<div class="bk"><div class="bk-grid">' + BOOKS.map(shopCard).join("") + "</div></div>"; }
 function carousel(b){
   if (!b.pages || !b.pages.length) return "";
   return '<section class="bk-sec" id="bk-pages"><h2>See real pages from the book</h2><p class="bk-meta" style="margin:0 0 8px">These are real pages from the book. <a class="bk-link" href="notes/logical-reasoning-made-simple-sample.pdf" target="_blank" rel="noopener">Open the sample pages (PDF)</a></p><div class="bk-cn"><button type="button" data-car="-1" aria-label="Previous page">‹</button><button type="button" data-car="1" aria-label="Next page">›</button></div><div class="bk-car" id="bkcar" tabindex="0" aria-label="Sample pages">'
@@ -107,5 +115,5 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { const gal = document.getElementById("bkgal"); if (!gal || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return; if (e.key === "ArrowLeft") setGal(+gal.dataset.i - 1); if (e.key === "ArrowRight") setGal(+gal.dataset.i + 1); });
 
-window.DDBOOK = { store, product, BOOKS, thumb: (id) => id === "reasoning" ? IMG + "cover.webp" : "img/jigsaw/mystery-house-sm.webp" };
+window.DDBOOK = { store, grid, product, BOOKS, thumb: (id) => id === "reasoning" ? IMG + "cover.webp" : "img/jigsaw/mystery-house-sm.webp" };
 })();
