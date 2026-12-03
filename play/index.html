@@ -333,8 +333,8 @@ async function startPay(what, minor){
   try {
     const o = await api("/order", { items, cur, token: tok() });   // the server picks the products and prices, not this page
     store.set("pendingOrder", { id: o.order_id, items, what, at: Date.now() });
-    if (window.top !== window) { try { parent.postMessage({ dd: "checkout", url: o.checkout_url, ret: location.origin + "/play/?order=" + encodeURIComponent(o.order_id) }, location.origin); $("sheet").hidden = true; } catch (e2) { (window.top || window).location.href = o.checkout_url; } }   // framed on the Shop/Community pages: the main page opens the overlay
-    else { $("sheet").hidden = true; await ddCheckout(o.checkout_url, location.origin + "/play/?order=" + encodeURIComponent(o.order_id)); }
+    if (window.top !== window) { try { parent.postMessage({ dd: "checkout", url: o.checkout_url, ret: location.origin + "/?thanks=" + encodeURIComponent(o.order_id) }, location.origin); $("sheet").hidden = true; } catch (e2) { (window.top || window).location.href = o.checkout_url; } }   // framed on the Shop/Community pages: the main page opens the overlay
+    else { $("sheet").hidden = true; await ddCheckout(o.checkout_url, location.origin + "/?thanks=" + encodeURIComponent(o.order_id)); }
   } catch (e) { if (/sign in/i.test(e.message || "")) { signOutLocal(); signIn(() => parentGate(what, minor)); return; } payMsg(what, money(minor / 100) + " + tax", "Checkout did not open", `<p>${esc(e.message || "Check your internet and try again.")}</p><p class="note">Nothing was charged.</p>`); }
 }
 // Coming back from checkout: /play/?order=<id>. We never trust the address bar; we ask our server, which learns "paid" from Dodo's signed webhook.

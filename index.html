@@ -274,6 +274,12 @@ footer .fine,footer .cols{font-size:14px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .jump{font-size:14.5px}
 @media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+
+.mpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.mpcard{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:16px;display:grid;gap:8px;align-content:start}
+.mpcard h3{margin:0}.mpcard .btn{justify-self:start}.dlfiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#thx .inc{margin:10px 0}
+#mp,#thx{padding-bottom:64px}
 </style>
 <link rel="stylesheet" href="books.css?v=4">
 </head>
@@ -470,6 +476,8 @@ const VIEWS = {
       <details><summary>What happens when I cancel?</summary><p>Club plans renew every month or year until you cancel. You can cancel any time and keep access until the end of the period you paid for. Details are in the <a href="play/terms.html">Terms</a> and <a href="play/refund.html">Refunds</a> pages.</p></details></div></section>
     <details class="sec planbox"><summary>Planned, not included yet</summary><ul class="planned"><li>More Club scenes added over time</li><li>Dada video classes</li><li>Printable workbooks</li><li>10% off in the Shop</li><li>Up to 4 people with separate profiles and progress (Family)</li><li>Dada Pass: the full puzzle archive with step-by-step solutions</li></ul></details>`,
 
+  thanks: () => `<h1>Payment received</h1><div id="thx"><p class="note">Checking your payment…</p></div>`,
+  "my-products": () => `<h1>My Products</h1><div id="mp"></div>`,
   community: () => `<h1>Community</h1><p class="lead">Reviewed family challenges, Ask Dada submissions and topic voting. Coming later.</p><p><a class="btn" href="#club">See the Dada Club</a></p>`,
 
   about: () => `<div class="prose"><h1>About Dimaag Dada</h1>
@@ -491,15 +499,73 @@ const VIEWS = {
 const TITLES = { jigsaw:"Free online jigsaw · Dimaag Dada", home:"Dimaag Dada · Think first, then speak", daily:"Daily puzzle · Dimaag Dada", archive:"Puzzle archive · Dimaag Dada", play:"Play · Dimaag Dada", scenes:"Jigsaw scenes · Dimaag Dada", snakes:"Snakes & Sums · Dimaag Dada", ludo:"Dada Ludo · Dimaag Dada", chess:"Botu Chess · Dimaag Dada", comics:"Dada Comics · Dimaag Dada", shop:"Shop and Club · Dimaag Dada", stories:"Stories · Dimaag Dada", books:"Books · Dimaag Dada", community:"Community · Dimaag Dada", club:"Dada Club · Dimaag Dada", about:"About · Dimaag Dada", privacy:"Privacy · Dimaag Dada" };
 const MAIN = [["home", "Home", "#home"], ["puzzles", "Puzzles", "#daily"], ["games", "Games", "#play"], ["stories", "Stories", "#stories"], ["shop", "Shop", "#shop"]];
 const COMMUNITY_READY = false;   // flip to true when family challenges, Ask Dada submissions and topic voting are live: the link then appears in More
-const MORE = COMMUNITY_READY ? [["community", "Community"], ["about", "About"]] : [["about", "About"]];
-const SEC = { home: "home", daily: "puzzles", archive: "puzzles", play: "games", scenes: "games", jigsaw: "games", snakes: "games", ludo: "games", chess: "games", stories: "stories", comics: "stories", shop: "shop", books: "shop", book: "shop", packs: "shop", merch: "shop", community: "more", about: "more", privacy: "more", club: "shop" };
+const MORE = COMMUNITY_READY ? [["my-products", "My products"], ["community", "Community"], ["about", "About"]] : [["my-products", "My products"], ["about", "About"]];
+const SEC = { home: "home", daily: "puzzles", archive: "puzzles", play: "games", scenes: "games", jigsaw: "games", snakes: "games", ludo: "games", chess: "games", stories: "stories", comics: "stories", shop: "shop", books: "shop", book: "shop", packs: "shop", merch: "shop", community: "more", about: "more", privacy: "more", club: "shop", thanks: "more", "my-products": "more" };
 const SUB = { puzzles: [["daily", "Daily puzzle"], ["archive", "Archive"]], games: [["play", "All games"], ["scenes", "Jigsaw scenes"], ["jigsaw", "Free jigsaw"], ["snakes", "Snakes & Sums"], ["ludo", "Ludo"], ["chess", "Chess"]], stories: [["stories", "Videos"], ["comics", "Comics"]], shop: [["shop", "Books"], ["packs", "Game Packs"], ["merch", "Merchandise"], ["club", "Dada Club"]] };
-Object.assign(TITLES, { club: "Dada Club \u00B7 Dimaag Dada", community: "Community \u00B7 Dimaag Dada", shop: "Shop \u00B7 Dimaag Dada", packs: "Game Packs \u00B7 Dimaag Dada", merch: "Merchandise \u00B7 Dimaag Dada" });
+Object.assign(TITLES, { thanks: "Payment received \u00B7 Dimaag Dada", "my-products": "My Products \u00B7 Dimaag Dada", club: "Dada Club \u00B7 Dimaag Dada", community: "Community \u00B7 Dimaag Dada", shop: "Shop \u00B7 Dimaag Dada", packs: "Game Packs \u00B7 Dimaag Dada", merch: "Merchandise \u00B7 Dimaag Dada" });
 
 const app = document.getElementById("app");
+(function(){   // Dodo sends the buyer back to /?thanks=<order id>(&payment_id=...): show the Payment received page
+  try { const q = new URLSearchParams(location.search), t = q.get("thanks") || q.get("order"); if (t && /^do_[0-9a-f-]{36}$/.test(t)) history.replaceState(null, "", location.pathname + "#thanks?order=" + t); } catch (e) {}
+})();
+const whenApi = fn => window.DDAPI ? fn(window.DDAPI) : setTimeout(() => whenApi(fn), 60);   // the account and cart script loads after this one
+const fmtDate = ms => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const hashArg = k => { try { return new URLSearchParams((location.hash.split("?")[1] || "")).get(k) || ""; } catch (e) { return ""; } };
+function fileButtons(box, r, lbl){   // fresh links from the Worker: one button per file, or the Dodo page as a fallback
+  const eh2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  if (r && Array.isArray(r.files) && r.files.length) box.innerHTML = r.files.map(f => '<a class="btn sm" href="' + eh2(f.url) + '" target="_blank" rel="noopener">Download ' + eh2(/\.epub$/i.test(f.name) ? "EPUB" : /\.pdf$/i.test(f.name) ? "PDF" : f.name) + "</a>").join(" ") + '<p class="note">These links work for a few minutes. Tap Download again for fresh links.</p>';
+  else if (r && r.url) box.innerHTML = '<a class="btn sm" href="' + eh2(r.url) + '" target="_blank" rel="noopener">Open your download page</a>';
+  else box.innerHTML = '<p class="note">We could not get your links just now. Try again in a minute. Your receipt email from Dodo Payments also has them.</p><button class="btn sm" type="button" data-dl="' + eh2(lbl.order) + '" data-item="' + eh2(lbl.item) + '">Try again</button>';
+}
+function loadThanks(){
+  const box = document.getElementById("thx"), oid = hashArg("order"); if (!box) return;
+  whenApi(A => {
+    let tries = 0;
+    const eh2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const tick = () => A.api("/status", { order_id: oid }).then(r => {
+      if (!document.getElementById("thx")) return;
+      if (r.status === "paid") {
+        (r.items || []).forEach(k => A.dropItem(k)); A.hdr();
+        box.innerHTML = '<p class="lead">Thank you. Your payment went through.</p><ul class="inc">' + (r.titles || []).map(t => "<li>" + eh2(t) + "</li>").join("") + '</ul><div id="thxdl"></div><p><a class="btn" href="#my-products">Open My Products</a></p><p class="note">Your receipt is also in your email from Dodo Payments.</p>';
+        if ((r.items || []).includes("reasoning")) { const d = document.getElementById("thxdl"); d.innerHTML = A.tok() ? '<p><button class="btn" type="button" data-dl="' + eh2(oid) + '" data-item="reasoning">Download the book</button></p><div class="dlfiles" id="dl-' + eh2(oid) + '-reasoning"></div>' : '<p><button class="btn" type="button" id="thxlogin">Log in to download</button></p><p class="note">Log in with the email you paid with. Your book is then in My Products on every phone and laptop.</p>'; const lb = document.getElementById("thxlogin"); if (lb) lb.onclick = () => A.openLogin(() => loadThanks()); }
+      } else if (r.status === "revoked") box.innerHTML = '<p class="lead">This payment was refunded or stopped.</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
+      else if (++tries < 12) setTimeout(tick, 2500);
+      else box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
+    }).catch(() => { if (document.getElementById("thx")) box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p><p><a class="btn" href="#my-products">Open My Products</a></p>'; });
+    tick();
+  });
+}
+function loadMyProducts(){
+  const box = document.getElementById("mp"); if (!box) return;
+  whenApi(A => {
+    const eh2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    if (!A.tok()) { box.innerHTML = '<p class="lead">Log in to see your products</p><p>Your purchases are linked to your login email. Log in with the 6-digit code we email you.</p><p><button class="btn" type="button" id="mplogin">Log in</button></p>'; const b = document.getElementById("mplogin"); if (b) b.onclick = () => A.openLogin(() => loadMyProducts()); return; }
+    box.innerHTML = '<p class="note">Loading your products…</p>';
+    A.api("/purchases", { token: A.tok() }).then(d => {
+      const list = Array.isArray(d && d.purchases) ? d.purchases : [], em = d.email || A.mail() || "";
+      const foot = '<p class="note">Missing a product? Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Contact us</a></p>';
+      if (!list.length) { box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>.</p><p class="lead">No products on this email yet</p><p class="note">Bought with another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Write to us</a></p><p><a class="btn ghost" href="#shop">See the Shop</a></p>'; return; }
+      const st = p => p.status === "active" ? (p.kind === "club" ? "Active" : "Paid") : p.status === "ending" ? "Ends on " + fmtDate(p.until) : p.status === "refunded" ? "Refunded" : "Ended";
+      box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>. Only purchases made with this email are shown.</p><div class="mpgrid">' + list.map(p => '<article class="mpcard"><h3>' + eh2(p.title) + '</h3><p class="note">' + fmtDate(p.date) + ' · ' + eh2(st(p)) + '</p>'
+        + (p.download ? '<button class="btn sm" type="button" data-dl="' + eh2(p.order_id) + '" data-item="' + eh2(p.item) + '">Download</button><div class="dlfiles" id="dl-' + eh2(p.order_id) + '-' + eh2(p.item) + '"></div>' : "")
+        + (p.kind === "club" && p.status !== "ended" && p.status !== "refunded" ? '<a class="btn sm ghost" href="#scenes">Open the jigsaw scenes</a>' : "") + (p.kind === "pack" && p.status === "active" ? '<a class="btn sm ghost" href="#scenes">Open the jigsaw scenes</a>' : "")
+        + (p.kind === "club" ? '<p class="note"><a href="#club">Dada Club details</a></p>' : "") + "</article>").join("") + "</div>" + foot;
+    }).catch(e => {
+      if (/signed out/i.test(e.message || "")) { A.signOut(); box.innerHTML = '<p class="lead">Log in to see your products</p><p><button class="btn" type="button" id="mplogin">Log in</button></p>'; const b = document.getElementById("mplogin"); if (b) b.onclick = () => A.openLogin(() => loadMyProducts()); return; }
+      box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p>';
+    });
+  });
+}
+app.addEventListener("click", e => {   // Download buttons (My Products and the Payment received page)
+  const b = e.target.closest("[data-dl]"); if (!b) return;
+  const oid = b.dataset.dl, item = b.dataset.item, box = document.getElementById("dl-" + oid + "-" + item), t0 = b.textContent;
+  b.disabled = true; b.textContent = "Getting your links…";
+  whenApi(A => !A.tok() ? (b.disabled = false, b.textContent = t0, A.openLogin(() => loadMyProducts())) : A.api("/download", { token: A.tok(), order_id: oid, item }).then(r => { b.disabled = false; b.textContent = t0; if (box) fileButtons(box, r, { order: oid, item }); }).catch(() => { b.disabled = false; b.textContent = t0; if (box) fileButtons(box, null, { order: oid, item }); }));
+});
 function render(){
   let r = (location.hash || "#home").slice(1).split("?")[0], slug = null;
   if (r === "channels") r = "community";
+  if (r === "my-books") r = "my-products";
   if (r === "community" && !COMMUNITY_READY) { location.replace("#club"); return; }   // old membership links (#community, #club) land on Shop > Dada Club
   if (r === "puzzles") r = "daily"; if (r === "games") r = "play";
   if (r.indexOf("book/") === 0) { slug = r.slice(5); r = "book"; }
@@ -518,6 +584,7 @@ function render(){
   window.scrollTo(0, 0);
   document.getElementById("main").focus({ preventScroll: true });
   if (r === "jigsaw") setTimeout(() => startJigsaw());
+  if (r === "thanks") loadThanks(); if (r === "my-products") loadMyProducts();
   fitFrame();
 }
 const mm = document.getElementById("mm"), mbtn = document.getElementById("menubtn");
@@ -900,7 +967,7 @@ async function checkout(){
   gate(async () => {
     if (!$("cartdlg").open) $("cartdlg").showModal();
     $("cartbody").innerHTML = '<h3 id="ct-t">Opening secure checkout…</h3><p>One moment. The secure payment form from our partner, Dodo Payments, opens right here.</p>';
-    try { const o = await api("/order", { items, token: tok() }); $("cartdlg").close(); await ddCheckout(o.checkout_url, o.order_id ? location.origin + "/play/?order=" + encodeURIComponent(o.order_id) : ""); }
+    try { const o = await api("/order", { items, token: tok() }); $("cartdlg").close(); await ddCheckout(o.checkout_url, o.order_id ? location.origin + "/?thanks=" + encodeURIComponent(o.order_id) : ""); }
     catch (e) { if (/sign in/i.test(e.message || "")) { signOutLocal(); hdr(); $("cartdlg").close(); openLogin(() => openCart()); } else openCart(e.message + " Nothing was charged."); }
   });
 }
@@ -912,6 +979,7 @@ document.addEventListener("click", (e) => { const bn = e.target.closest && e.tar
 addEventListener("storage", (e) => { if (e.key && !/^dp-(tok|email|ent|cart|cartx)$/.test(e.key)) return; hdr(); if ($("cartdlg").open) openCart(); });
 addEventListener("hashchange", () => { $("cartdlg").close(); });
 hdr();
+window.DDAPI = { api, tok, mail, openLogin, dropItem, hdr, signOut: () => { signOutLocal(); hdr(); } };
 if (tok()) api("/me", { token: tok() }).then((m) => { L.set("email", m.email); setEnt(m); hdr(); }).catch((e) => { if (/signed out/i.test(e.message || "")) { signOutLocal(); hdr(); } });
 })();
 </script>
