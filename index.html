@@ -263,6 +263,17 @@ footer .fine,footer .cols{font-size:14px}
 .prev .tag.club{background:var(--yellow);color:#3c1f5c}
 .planbox{border:2px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card)}.planbox summary{cursor:pointer;font-weight:800}
 @media (max-width:480px){.clubhero{grid-template-columns:minmax(0,1fr) 84px}.clubhero img{width:84px}}
+
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;margin:6px 0 10px}
+.feat h2{margin:0 0 8px}.feat p{margin:0 0 10px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--line)}
+.vid button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vid button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--yellow);color:#3c1f5c;font-size:28px;display:grid;place-items:center;padding-left:5px;box-shadow:0 4px 0 var(--yellow-edge),0 8px 20px rgba(0,0,0,.35)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jump{font-size:14.5px}
+@media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="books.css?v=4">
 </head>
@@ -354,6 +365,7 @@ const LONGS = [
   { d:"3 Nov", t:"Toofan, the storm (3D cartoon)", x:"Why thunder comes after lightning, how sound and light travel, and why the sky is blue.", id:"cqqlqJ7lWjY", im:"play/scenes/space-lab-sm.webp" },
   { d:"1 Nov", t:"Toofan, the storm (first version)", x:"The same storm story in the original 2D cartoon style.", id:"-iAgFjRuaX8", im:"play/scenes/train-journey-sm.webp" }
 ];
+const BRAHMAND = { id: "CcMiQ-9832w", t: "Dada ki Time Machine: Brahmand ka Safar", d: "3 Dec", len: "15:30", im: "img/stories/brahmand-long.webp" };
 const YT = "https://www.youtube.com/@DimaagDada";
 const ytUrl = (id, short) => short ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id;
 
@@ -430,6 +442,11 @@ const VIEWS = {
   merch: () => `<h1>Merchandise</h1><p class="lead">Printed things from Dada's world. They are on the way.</p><div class="bk"><div class="bk-grid merch">${MERCH.map(m => `<article class="bk-card"><span class="im"><img src="${m[1]}" alt="" loading="lazy" width="480" height="360"></span><div class="bd"><h3>${m[0]}</h3><p class="bk-meta">${m[2]}</p><div class="bk-price"><span class="bk-pn">Coming soon</span></div><div class="bk-row"><a class="btn ghost sm" href="${SOCIAL[4].u}" rel="noopener">Get notified</a></div></div></article>`).join("")}</div></div>`,
 
   stories: () => `<h1>Dada's stories</h1><p class="lead">3D cartoon adventures with Dada, Anna and Chiklu. Puzzles are hidden inside every story.</p>
+    <section class="feat"><div class="vid"><button type="button" data-yt="${BRAHMAND.id}" aria-label="Play ${BRAHMAND.t}"><img src="${BRAHMAND.im}" alt="Dada's time machine near a black hole" width="960" height="540"><span class="pl" aria-hidden="true">▶</span></button></div>
+      <div><p class="eyebrow">New story · ${BRAHMAND.d} · ${BRAHMAND.len}</p><h2>${BRAHMAND.t}</h2><p>Dada's time machine takes Dada, Anna and Chiklu from the Solar System to the Milky Way, the birth and end of stars, the oldest light of the Big Bang and a black hole. It is a story: going forward in time is real physics, going back is the story's own trick.</p>
+      <p class="jump">Jump to: <a href="${ytUrl(BRAHMAND.id, 0)}&t=783s" rel="noopener">13:03 Chhat par raat</a> · <a href="${ytUrl(BRAHMAND.id, 0)}&t=831s" rel="noopener">13:51 Agli kahani</a></p>
+      <p class="note">AI-made video: 3D cartoon scenes and AI voices.</p><a class="btn" href="${ytUrl(BRAHMAND.id, 0)}" rel="noopener">Watch on YouTube</a></div></section>
+    <h2 style="margin-top:26px">More stories</h2>
     <ul class="list">${LONGS.map(l => `<li><a class="item" href="${ytUrl(l.id, 0)}" rel="noopener"><img class="th" src="${l.im}" alt="" width="96" height="72" loading="lazy"><span class="d">${l.d}</span><span><b>${l.t}</b><small>${l.x}</small></span><span class="go">Watch ▶</span></a></li>`).join("")}</ul>
     <div class="card sec bkcard"><img src="play/img/comics-trail.webp" alt="" width="120" height="160" loading="lazy"><div><h3>Read Dada's comics</h3><p>Prefer reading? The Puzzle Trail is a free comic where you solve the clues with Anna and Chiklu.</p><a class="btn" href="#comics">Read the comic</a></div></div>
     <div class="card sec"><h3>Meet the cast</h3><p><b>Dimaag Dada</b> is the wise grandfather in India. <b>Anna</b> and <b>Chiklu</b> live in the Netherlands and visit him in the holidays. All three wear round black glasses, so they can see every clue.</p><img src="img/hero.webp" alt="Dimaag Dada, Anna and Chiklu" width="1005" height="698" loading="lazy" style="max-width:420px;width:100%"></div>`,
@@ -523,6 +540,10 @@ app.addEventListener("click", e => {
     app.querySelectorAll("[data-f]").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
     app.querySelectorAll("#arch li").forEach(li => { li.hidden = b.dataset.f !== "all" && li.dataset.k !== b.dataset.f; });
   }
+});
+app.addEventListener("click", e => {   // the video loads only after a tap (privacy-friendly player, no tracking cookies)
+  const b = e.target.closest("[data-yt]"); if (!b) return;
+  const box = b.parentElement; box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0" title="Dimaag Dada video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 });
 app.addEventListener("submit", e => {
   const f = e.target.closest("#su-form"); if (!f) return;
