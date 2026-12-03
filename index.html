@@ -280,6 +280,7 @@ footer .fine,footer .cols{font-size:14px}
 .mpcard h3{margin:0}.mpcard .btn{justify-self:start}.dlfiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #thx .inc{margin:10px 0}
 #mp,#thx{padding-bottom:64px}
+.lgbanner{background:var(--yellow);color:#3c1f5c;border-radius:12px;padding:10px 14px;font-weight:800;margin:0 0 12px}
 </style>
 <link rel="stylesheet" href="books.css?v=4">
 </head>
@@ -865,13 +866,13 @@ function hdr(){
 }
 
 // ---- log in / register ----
-function openLogin(then){
+function openLogin(then, why){
   const d = $("logindlg"), b = $("loginbody"); let after = then;
   const frame = (inner) => { b.innerHTML = '<button class="x" type="button" id="lgx" aria-label="Close">×</button>' + inner; $("lgx").onclick = () => d.close(); };
   const signedIn = () => { const e = L.get("ent", { club: false, own: [] }); const has = [e.club ? "Dada Club" : "", (e.own || []).includes("pack") ? "Club scene pack" : "", (e.own || []).includes("book") ? "Puzzle Book" : ""].filter(Boolean);
     frame('<h3 id="lg-t">Your account</h3><p>Signed in as <b>' + eh(mail() || "") + '</b></p><p>' + (has.length ? "You own: <b>" + eh(has.join(", ")) + "</b>." : "Nothing bought yet. Purchases will appear here.") + '</p><div class="row2"><button class="btn ghost" type="button" id="lgout">Log out</button><button class="btn" type="button" id="lgok">Done</button></div>');
     $("lgout").onclick = () => { const t = tok(); signOutLocal(); if (t) api("/auth/logout", { token: t }).catch(() => {}); hdr(); d.close(); }; $("lgok").onclick = () => d.close(); };
-  const ask = (msg) => { frame('<h3 id="lg-t">Register or log in with your email</h3><p>Enter your email and we will send you a 6-digit code. No password needed. New here? The code creates your account.</p><input id="lgem" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email"><div class="row2"><button class="btn" type="button" id="lgsend">Send code</button></div><div class="err" id="lgerr" role="alert">' + (msg || "") + "</div>");
+  const ask = (msg) => { frame('<h3 id="lg-t">Register or log in with your email</h3>' + (why === "checkout" ? '<p class="lgbanner" role="status">Log in or create your account to check out. Your cart is saved.</p>' : '') + '<p>Enter your email and we will send you a 6-digit code. No password needed. New here? Enter your email and we will create your account.</p><input id="lgem" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email"><div class="row2"><button class="btn" type="button" id="lgsend">Send code</button></div><div class="err" id="lgerr" role="alert">' + (msg || "") + "</div>");
     $("lgsend").onclick = async () => { const em = $("lgem").value.trim().toLowerCase(); if (!em) { $("lgerr").textContent = "Enter your email first."; return; }
       $("lgsend").disabled = true; try { await api("/auth/start", { email: em }); code(em); } catch (e) { $("lgerr").textContent = e.message; $("lgsend").disabled = false; } };
     setTimeout(() => $("lgem") && $("lgem").focus(), 50); };
@@ -963,7 +964,7 @@ addEventListener("message", (e) => {   // the Shop/Community frames ask this pag
 async function checkout(){
   const cat = CAT(), items = cartKeys().filter((k) => cat[k].dodo);
   if (!items.length) { openCart(); return; }
-  if (!tok()) { $("cartdlg").close(); openLogin(() => checkout()); return; }
+  if (!tok()) { $("cartdlg").close(); openLogin(() => openCart(), "checkout"); return; }   // log in first, then back to the cart with everything still in it
   gate(async () => {
     if (!$("cartdlg").open) $("cartdlg").showModal();
     $("cartbody").innerHTML = '<h3 id="ct-t">Opening secure checkout…</h3><p>One moment. The secure payment form from our partner, Dodo Payments, opens right here.</p>';
