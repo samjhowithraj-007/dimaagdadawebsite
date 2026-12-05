@@ -527,15 +527,16 @@ function loadThanks(){
       if (!document.getElementById("thx")) return;
       if (r.status === "paid") {
         (r.items || []).forEach(k => A.dropItem(k)); A.hdr();
-        box.innerHTML = '<p class="lead">Thank you. Your payment went through.</p><ul class="inc">' + (r.titles || []).map(t => "<li>" + eh2(t) + "</li>").join("") + '</ul><div id="thxdl"></div><p><a class="btn" href="#my-products">Open My Products</a></p><p class="note">Your receipt is also in your email from Dodo Payments.</p>';
+        box.innerHTML = '<p class="lead">Thank you. Your payment went through.</p><ul class="inc">' + (r.titles || []).map(t => "<li>" + eh2(t) + "</li>").join("") + '</ul><div id="thxdl"></div><p><a class="btn" href="#my-products">Open My Products</a></p><p class="note"><b>Payment done.</b> Dodo emails your receipt and download link to your checkout email. No email in 10 minutes? Contact us at <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">samjhowithraj@gmail.com</a></p>';
         if ((r.items || []).includes("reasoning")) { const d = document.getElementById("thxdl"); d.innerHTML = A.tok() ? '<p><button class="btn" type="button" data-dl="' + eh2(oid) + '" data-item="reasoning">Download the book</button></p><div class="dlfiles" id="dl-' + eh2(oid) + '-reasoning"></div>' : '<p><button class="btn" type="button" id="thxlogin">Log in to download</button></p><p class="note">Log in with the email you paid with. Your book is then in My Products on every phone and laptop.</p>'; const lb = document.getElementById("thxlogin"); if (lb) lb.onclick = () => A.openLogin(() => loadThanks()); }
       } else if (r.status === "revoked") box.innerHTML = '<p class="lead">This payment was refunded or stopped.</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
       else if (++tries < 12) setTimeout(tick, 2500);
-      else box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
-    }).catch(() => { if (document.getElementById("thx")) box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p><p><a class="btn" href="#my-products">Open My Products</a></p>'; });
+      else box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too). No email in 10 minutes? Contact us at samjhowithraj@gmail.com.</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
+    }).catch(() => { if (document.getElementById("thx")) box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too). No email in 10 minutes? Contact us at samjhowithraj@gmail.com.</p><p><a class="btn" href="#my-products">Open My Products</a></p>'; });
     tick();
   });
 }
+const DADA_ITEMS = ["reasoning", "pack", "play:m", "play:y", "pro:m", "pro:y", "fam:m", "fam:y"];   // the only things sold on this site: a second guard next to the Worker's own list
 function loadMyProducts(){
   const box = document.getElementById("mp"); if (!box) return;
   whenApi(A => {
@@ -543,9 +544,9 @@ function loadMyProducts(){
     if (!A.tok()) { box.innerHTML = '<p class="lead">Log in to see your products</p><p>Your purchases are linked to your login email. Log in with the 6-digit code we email you.</p><p><button class="btn" type="button" id="mplogin">Log in</button></p>'; const b = document.getElementById("mplogin"); if (b) b.onclick = () => A.openLogin(() => loadMyProducts()); return; }
     box.innerHTML = '<p class="note">Loading your products…</p>';
     A.api("/purchases", { token: A.tok() }).then(d => {
-      const list = Array.isArray(d && d.purchases) ? d.purchases : [], em = d.email || A.mail() || "";
+      const list = (Array.isArray(d && d.purchases) ? d.purchases : []).filter(x => DADA_ITEMS.includes(x.item)), em = d.email || A.mail() || "";   // only Dimaag Dada products ever show here
       const foot = '<p class="note">Missing a product? Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Contact us</a></p>';
-      if (!list.length) { box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>.</p><p class="lead">No products on this email yet</p><p class="note">Bought with another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Write to us</a></p><p><a class="btn ghost" href="#shop">See the Shop</a></p>'; return; }
+      if (!list.length) { box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>.</p><p class="lead">No products from Dimaag Dada on this email yet</p><p class="note">Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Contact us</a></p><p><a class="btn ghost" href="#shop">See the Shop</a></p>'; return; }
       const st = p => p.status === "active" ? (p.kind === "club" ? "Active" : "Paid") : p.status === "ending" ? "Ends on " + fmtDate(p.until) : p.status === "refunded" ? "Refunded" : "Ended";
       box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>. Only purchases made with this email are shown.</p><div class="mpgrid">' + list.map(p => '<article class="mpcard"><h3>' + eh2(p.title) + '</h3><p class="note">' + fmtDate(p.date) + ' · ' + eh2(st(p)) + '</p>'
         + (p.download ? '<button class="btn sm" type="button" data-dl="' + eh2(p.order_id) + '" data-item="' + eh2(p.item) + '">Download</button><div class="dlfiles" id="dl-' + eh2(p.order_id) + '-' + eh2(p.item) + '"></div>' : "")
@@ -553,7 +554,7 @@ function loadMyProducts(){
         + (p.kind === "club" ? '<p class="note"><a href="#club">Dada Club details</a></p>' : "") + "</article>").join("") + "</div>" + foot;
     }).catch(e => {
       if (/signed out/i.test(e.message || "")) { A.signOut(); box.innerHTML = '<p class="lead">Log in to see your products</p><p><button class="btn" type="button" id="mplogin">Log in</button></p>'; const b = document.getElementById("mplogin"); if (b) b.onclick = () => A.openLogin(() => loadMyProducts()); return; }
-      box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too).</p>';
+      box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too). No email in 10 minutes? Contact us at samjhowithraj@gmail.com.</p>';
     });
   });
 }
@@ -872,7 +873,7 @@ function openLogin(then, why){
   const signedIn = () => { const e = L.get("ent", { club: false, own: [] }); const has = [e.club ? "Dada Club" : "", (e.own || []).includes("pack") ? "Club scene pack" : "", (e.own || []).includes("book") ? "Puzzle Book" : ""].filter(Boolean);
     frame('<h3 id="lg-t">Your account</h3><p>Signed in as <b>' + eh(mail() || "") + '</b></p><p>' + (has.length ? "You own: <b>" + eh(has.join(", ")) + "</b>." : "Nothing bought yet. Purchases will appear here.") + '</p><div class="row2"><button class="btn ghost" type="button" id="lgout">Log out</button><button class="btn" type="button" id="lgok">Done</button></div>');
     $("lgout").onclick = () => { const t = tok(); signOutLocal(); if (t) api("/auth/logout", { token: t }).catch(() => {}); hdr(); d.close(); }; $("lgok").onclick = () => d.close(); };
-  const ask = (msg) => { frame('<h3 id="lg-t">Register or log in with your email</h3>' + (why === "checkout" ? '<p class="lgbanner" role="status">Log in or create your account to check out. Your cart is saved.</p>' : '') + '<p>Enter your email and we will send you a 6-digit code. No password needed. New here? Enter your email and we will create your account.</p><input id="lgem" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email"><div class="row2"><button class="btn" type="button" id="lgsend">Send code</button></div><div class="err" id="lgerr" role="alert">' + (msg || "") + "</div>");
+  const ask = (msg) => { frame((why === "checkout" ? '<p class="lgbanner" role="status">Log in or create your account to check out. Your cart is saved.</p>' : '') + '<h3 id="lg-t">Register or log in with your email</h3><p>Enter your email and we will send you a 6-digit code. No password needed. New here? Enter your email and we will create your account.</p><input id="lgem" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email"><div class="row2"><button class="btn" type="button" id="lgsend">Send code</button></div><div class="err" id="lgerr" role="alert">' + (msg || "") + "</div>");
     $("lgsend").onclick = async () => { const em = $("lgem").value.trim().toLowerCase(); if (!em) { $("lgerr").textContent = "Enter your email first."; return; }
       $("lgsend").disabled = true; try { await api("/auth/start", { email: em }); code(em); } catch (e) { $("lgerr").textContent = e.message; $("lgsend").disabled = false; } };
     setTimeout(() => $("lgem") && $("lgem").focus(), 50); };
@@ -894,7 +895,7 @@ function openCart(note){
     h += keys.map((k) => '<div class="line"><div style="display:flex;gap:10px;align-items:center;min-width:0"><img src="' + DDBOOK.thumb(k) + '" alt="" width="44" height="58" style="width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><span style="min-width:0"><b>' + eh(cat[k].name) + "</b><small>" + eh(cat[k].sub) + '</small></span></div><div><b>' + rs(cat[k].price) + (cat[k].dodo ? ' <small style="font-weight:600;opacity:.8">+ tax</small>' : '') + '</b> <button class="ib" style="color:var(--ink);border-color:var(--line);width:30px;height:30px;font-size:15px" type="button" data-drop="' + k + '" aria-label="Remove ' + eh(cat[k].name) + '">×</button></div></div>').join("");
     const onSite = dodoKeys.reduce((a, k) => a + cat[k].price, 0);
     h += '<div class="tot"><span>Estimated total</span><span>' + rs(onSite) + ' + tax</span></div><p class="note" style="margin:2px 0 10px">Plus tax. The final amount is shown on the secure Dodo Payments page.</p>';
-    if (dodoKeys.length) h += '<div class="row2" style="margin-top:12px"><button class="btn" type="button" id="ctpay">' + (tok() ? "Checkout" : "Log in to checkout") + '</button></div><p class="note" style="margin:8px 0 0">Secure payment by Dodo Payments.</p>';
+    if (dodoKeys.length) h += '<div class="row2" style="margin-top:12px"><button class="btn" type="button" id="ctpay">' + (tok() ? "Check out" : "Log in to check out") + '</button></div><p class="note" style="margin:8px 0 0">Secure payment by Dodo Payments.</p>';
     h += '<div class="err" id="cterr" role="alert">' + eh(note || "") + "</div>";
   }
   b.innerHTML = h; if (!d.open) d.showModal();
