@@ -313,7 +313,7 @@ footer .fine,footer .cols{font-size:14px}
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=9"></script>
+<script src="books.js?v=10"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -536,7 +536,7 @@ function loadThanks(){
     tick();
   });
 }
-const DADA_ITEMS = ["reasoning", "pack", "play:m", "play:y", "pro:m", "pro:y", "fam:m", "fam:y"];   // the only things sold on this site: a second guard next to the Worker's own list
+const DADA_ITEMS = ["reasoning", "jungle", "pack", "play:m", "play:y", "pro:m", "pro:y", "fam:m", "fam:y"];   // the only things sold on this site: a second guard next to the Worker's own list
 function loadMyProducts(){
   const box = document.getElementById("mp"); if (!box) return;
   whenApi(A => {
@@ -853,6 +853,7 @@ const signOutLocal = () => { L.set("tok", null); L.set("email", null); setEnt(nu
 const rs = (n) => "₹" + n;
 const CAT = () => ({
   reasoning: { name: "Logical Reasoning Made Simple", sub: "English, PDF + EPUB", price: BOOKP.price, dodo: true },
+  jungle: { name: "Dada\u2019s Jungle Logic: 12 Fables", sub: "English, PDF", price: 149, dodo: true },
   pack: { name: "Club scene pack", sub: "5 jigsaws, digital", price: 59, dodo: true }
 });
 const baseCart = () => L.get("cart", []).filter((k) => k === "pack"), xCart = () => L.get("cartx", []).filter((k) => k === "reasoning");
