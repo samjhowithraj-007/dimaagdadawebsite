@@ -102,7 +102,7 @@ function product(slug){
   if (!b || b.status !== "sale") return '<div class="bk"><p class="bk-crumb"><a href="#books">← All books</a></p><h1>Book not found</h1><p><a class="btn" href="#books">See the books</a></p></div>';
   const g = b.gallery, others = BOOKS.filter((x) => x.slug !== b.slug);
   return '<div class="bk"><p class="bk-crumb"><a href="#books">Books</a> › ' + eh(b.title) + "</p>"
-    + '<div class="bk-prod"><div class="bk-gal" id="bkgal" data-i="0"><div class="bk-gmain"><button class="bk-arr prev" type="button" data-g="-1" aria-label="Previous image">‹</button><img id="bkgi" src="' + b.cover + '" alt="' + eh(b.title + " book cover") + '" width="600" height="852"><button class="bk-arr next" type="button" data-g="1" aria-label="Next image">›</button><span class="bk-cnt" id="bkgc">1 / ' + (g.length + 1) + "</span></div>"
+    + '<div class="bk-prod"><div class="bk-gal" id="bkgal" data-i="0" data-slug="' + eh(b.slug) + '"><div class="bk-gmain"><button class="bk-arr prev" type="button" data-g="-1" aria-label="Previous image">‹</button><img id="bkgi" src="' + b.cover + '" alt="' + eh(b.title + " book cover") + '" width="600" height="852"><button class="bk-arr next" type="button" data-g="1" aria-label="Next image">›</button><span class="bk-cnt" id="bkgc">1 / ' + (g.length + 1) + "</span></div>"
     + '<div class="bk-thumbs">' + [{ src: b.cover, alt: "Book cover" }].concat(g).map((p, i) => '<button type="button" data-gi="' + i + '" aria-label="Show image ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : "") + '><img src="' + p.src + '" alt="" loading="lazy" width="62" height="88"></button>').join("") + "</div></div>"
     + '<div class="bk-info"><h1>' + eh(b.title) + '</h1><p class="sub">' + eh(b.sub) + "</p>" + pills(b) + '<div class="pr">' + priceHtml(b) + "</div>"
     + '<div class="bk-more" data-open="0"><p>' + eh(b.lead) + "</p>" + b.more.map((m) => '<p class="x">' + eh(m) + "</p>").join("") + '<button type="button" data-more>View more</button></div>'
@@ -119,7 +119,7 @@ function product(slug){
 
 // ---- interactions (one delegated handler; works after every re-render)
 function setGal(i){
-  const gal = document.getElementById("bkgal"); if (!gal) return; const b = find("logical-reasoning-made-simple"); const all = [{ src: b.cover, alt: b.title + " book cover" }].concat(b.gallery);
+  const gal = document.getElementById("bkgal"); if (!gal) return; const b = find(gal.dataset.slug) || BOOKS[0]; const all = [{ src: b.cover, alt: b.title + " book cover" }].concat(b.gallery);
   i = (i + all.length) % all.length; gal.dataset.i = i; const im = document.getElementById("bkgi"); im.src = all[i].src; im.alt = all[i].alt;
   document.getElementById("bkgc").textContent = (i + 1) + " / " + all.length; gal.querySelectorAll("[data-gi]").forEach((t) => t.setAttribute("aria-current", +t.dataset.gi === i ? "true" : "false"));
 }
