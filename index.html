@@ -564,6 +564,12 @@ app.addEventListener("click", e => {   // Download buttons (My Products and the 
   b.disabled = true; b.textContent = "Getting your links…";
   whenApi(A => !A.tok() ? (b.disabled = false, b.textContent = t0, A.openLogin(() => loadMyProducts())) : A.api("/download", { token: A.tok(), order_id: oid, item }).then(r => { b.disabled = false; b.textContent = t0; if (box) fileButtons(box, r, { order: oid, item }); }).catch(() => { b.disabled = false; b.textContent = t0; if (box) fileButtons(box, null, { order: oid, item }); }));
 });
+function drawTabs(){   // top tabs and the mobile menu; My Products shows as its own tab while the visitor is logged in
+  const { r, sec } = window.__nav || { r: "home", sec: "home" }, authed = (() => { try { return !!JSON.parse(localStorage.getItem("dp-tok")); } catch (e) { return false; } })(), cur = authed && r === "my-products" ? "mine" : sec;
+  const items = authed ? MAIN.concat([["mine", "My Products", "#my-products"]]) : MAIN;
+  document.getElementById("tabs").innerHTML = items.map(([k, n, h]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${n}</a>`).join("") + `<button class="moreb" id="morebtn" type="button" aria-haspopup="true" aria-expanded="false"${cur === "more" ? ' aria-current="true"' : ""}>More ▾</button>`;
+  document.getElementById("mmmain").innerHTML = items.map(([k, n, h]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+}
 function render(){
   let r = (location.hash || "#home").slice(1).split("?")[0], slug = null;
   if (r === "channels") r = "community";
@@ -579,8 +585,7 @@ function render(){
   else app.innerHTML = subHtml + body;
   document.title = r === "book" ? ((window.DDBOOK && DDBOOK.BOOKS.find(b => b.slug === slug) || { title: "Books" }).title + " · Books · Dimaag Dada") : TITLES[r];
   document.body.classList.toggle("bk-sticky-on", r === "book" && !!document.querySelector(".bk-sticky"));
-  document.getElementById("tabs").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("") + `<button class="moreb" id="morebtn" type="button" aria-haspopup="true" aria-expanded="false"${sec === "more" ? ' aria-current="true"' : ""}>More \u25BE</button>`;
-  document.getElementById("mmmain").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+  window.__nav = { r, sec }; drawTabs();
   document.getElementById("mmmore").innerHTML = MORE.map(([k, n]) => `<a href="#${k}"${k === r ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   menu(false);
   window.scrollTo(0, 0);
@@ -865,6 +870,7 @@ function hdr(){
   const n = cartKeys().length, c = $("cartn"); c.textContent = n; c.hidden = !n; $("cartbtn").setAttribute("aria-label", n ? "Cart, " + n + (n === 1 ? " item" : " items") : "Cart, empty");
   const m = mail(); $("acctt").textContent = tok() && m ? m.split("@")[0].slice(0, 12) : "Log in";
   $("acct").setAttribute("aria-label", tok() ? "Account: " + (m || "") : "Log in or register with your email");
+  if (window.__nav) drawTabs();
 }
 
 // ---- log in / register ----
