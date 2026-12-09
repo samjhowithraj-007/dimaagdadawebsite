@@ -313,7 +313,7 @@ footer .fine,footer .cols{font-size:14px}
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=10"></script>
+<script src="books.js?v=11"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -577,7 +577,7 @@ function render(){
   const subHtml = sub ? '<nav class="sub" aria-label="' + sec + ' sections">' + sub.map(([k, n]) => '<a href="#' + k + '"' + (k === subCur ? ' aria-current="page"' : "") + ">" + n + "</a>").join("") + "</nav>" : "", body = VIEWS[r](slug);
   if (sec === "shop" && r !== "book") { const cut = body.indexOf("</p>") + 4; app.innerHTML = body.slice(0, cut) + subHtml + body.slice(cut); }   // Shop: heading and line first, then the Books / Game packs / Merchandise tabs
   else app.innerHTML = subHtml + body;
-  document.title = r === "book" ? "Logical Reasoning Made Simple \u00B7 Books \u00B7 Dimaag Dada" : TITLES[r];
+  document.title = r === "book" ? ((window.DDBOOK && DDBOOK.BOOKS.find(b => b.slug === slug) || { title: "Books" }).title + " · Books · Dimaag Dada") : TITLES[r];
   document.body.classList.toggle("bk-sticky-on", r === "book" && !!document.querySelector(".bk-sticky"));
   document.getElementById("tabs").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("") + `<button class="moreb" id="morebtn" type="button" aria-haspopup="true" aria-expanded="false"${sec === "more" ? ' aria-current="true"' : ""}>More \u25BE</button>`;
   document.getElementById("mmmain").innerHTML = MAIN.map(([k, n, h]) => `<a href="${h}"${k === sec ? ' aria-current="page"' : ""}>${n}</a>`).join("");
