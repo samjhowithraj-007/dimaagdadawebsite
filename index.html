@@ -313,7 +313,7 @@ footer .fine,footer .cols{font-size:14px}
 </footer>
 <dialog class="install-help" id="install-help" aria-labelledby="ih-title"><h3 id="ih-title">Install the app</h3><div class="ih-body"></div><button class="btn" type="button" data-close>Got it</button></dialog>
 
-<script src="books.js?v=12"></script>
+<script src="books.js?v=13"></script>
 <script>
 const ICONS = {
   youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
@@ -528,7 +528,7 @@ function loadThanks(){
       if (r.status === "paid") {
         (r.items || []).forEach(k => A.dropItem(k)); A.hdr();
         box.innerHTML = '<p class="lead">Thank you. Your payment went through.</p><ul class="inc">' + (r.titles || []).map(t => "<li>" + eh2(t) + "</li>").join("") + '</ul><div id="thxdl"></div><p><a class="btn" href="#my-products">Open My Products</a></p><p class="note"><b>Payment done.</b> Dodo emails your receipt and download link to your checkout email. No email in 10 minutes? Contact us at <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">samjhowithraj@gmail.com</a></p>';
-        if ((r.items || []).includes("reasoning")) { const d = document.getElementById("thxdl"); d.innerHTML = A.tok() ? '<p><button class="btn" type="button" data-dl="' + eh2(oid) + '" data-item="reasoning">Download the book</button></p><div class="dlfiles" id="dl-' + eh2(oid) + '-reasoning"></div>' : '<p><button class="btn" type="button" id="thxlogin">Log in to download</button></p><p class="note">Log in with the email you paid with. Your book is then in My Products on every phone and laptop.</p>'; const lb = document.getElementById("thxlogin"); if (lb) lb.onclick = () => A.openLogin(() => loadThanks()); }
+        const bk = (r.items || []).find(k => k === "reasoning" || k === "jungle"); if (bk) { const d = document.getElementById("thxdl"); d.innerHTML = A.tok() ? '<p><button class="btn" type="button" data-dl="' + eh2(oid) + '" data-item="' + bk + '">Download the book</button></p><div class="dlfiles" id="dl-' + eh2(oid) + '-' + bk + '"></div>' : '<p><button class="btn" type="button" id="thxlogin">Log in to download</button></p><p class="note">Log in with the email you paid with. Your book is then in My Products on every phone and laptop.</p>'; const lb = document.getElementById("thxlogin"); if (lb) lb.onclick = () => A.openLogin(() => loadThanks()); }
       } else if (r.status === "revoked") box.innerHTML = '<p class="lead">This payment was refunded or stopped.</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
       else if (++tries < 12) setTimeout(tick, 2500);
       else box.innerHTML = '<p class="lead">Your products will appear here shortly.</p><p class="note">We are still setting up this page. Your payment is not affected: Dodo Payments emailed your receipt and download link to ' + eh2(A.mail() || "your email") + ' (check Spam and Promotions too). No email in 10 minutes? Contact us at samjhowithraj@gmail.com.</p><p><a class="btn" href="#my-products">Open My Products</a></p>';
@@ -856,10 +856,10 @@ const CAT = () => ({
   jungle: { name: "Dada\u2019s Jungle Logic: 12 Fables", sub: "English, PDF", price: 149, dodo: true },
   pack: { name: "Club scene pack", sub: "5 jigsaws, digital", price: 59, dodo: true }
 });
-const baseCart = () => L.get("cart", []).filter((k) => k === "pack"), xCart = () => L.get("cartx", []).filter((k) => k === "reasoning");
+const baseCart = () => L.get("cart", []).filter((k) => k === "pack"), XBOOKS = ["reasoning", "jungle"], xCart = () => L.get("cartx", []).filter((k) => XBOOKS.includes(k));
 const cartKeys = () => baseCart().concat(xCart());
-function addItem(k){ if (cartKeys().includes(k)) return; if (k === "reasoning") L.set("cartx", xCart().concat(k)); else L.set("cart", baseCart().concat(k)); }
-function dropItem(k){ if (k === "reasoning") L.set("cartx", xCart().filter((x) => x !== k)); else L.set("cart", L.get("cart", []).filter((x) => x !== k)); }
+function addItem(k){ if (cartKeys().includes(k)) return; if (XBOOKS.includes(k)) L.set("cartx", xCart().concat(k)); else L.set("cart", baseCart().concat(k)); }
+function dropItem(k){ if (XBOOKS.includes(k)) L.set("cartx", xCart().filter((x) => x !== k)); else L.set("cart", L.get("cart", []).filter((x) => x !== k)); }
 
 function hdr(){
   const n = cartKeys().length, c = $("cartn"); c.textContent = n; c.hidden = !n; $("cartbtn").setAttribute("aria-label", n ? "Cart, " + n + (n === 1 ? " item" : " items") : "Cart, empty");
@@ -890,7 +890,7 @@ function openLogin(then, why){
 function openCart(note){
   const d = $("cartdlg"), b = $("cartbody"), cat = CAT(), keys = cartKeys();
   const total = keys.reduce((a, k) => a + cat[k].price, 0), dodoKeys = keys.filter((k) => cat[k].dodo), soon = keys.filter((k) => !cat[k].dodo);
-  let h = '<button class="x" type="button" id="ctx" aria-label="Close cart">×</button><h3 id="ct-t">Cart <span class="bk-pill p" style="vertical-align:middle;margin-left:6px">' + keys.length + (keys.length === 1 ? ' item' : ' items') + '</span></h3>' + (keys.length ? '<p class="note" style="margin:0 0 6px;font-weight:700">Instant download after payment \u00B7 PDF and EPUB</p>' : '');
+  let h = '<button class="x" type="button" id="ctx" aria-label="Close cart">×</button><h3 id="ct-t">Cart <span class="bk-pill p" style="vertical-align:middle;margin-left:6px">' + keys.length + (keys.length === 1 ? ' item' : ' items') + '</span></h3>' + (keys.length ? '<p class="note" style="margin:0 0 6px;font-weight:700">Instant download after payment \u00B7 ' + (keys.includes("jungle") && !keys.includes("reasoning") ? "PDF" : "PDF and EPUB") + '</p>' : '');
   if (!keys.length) h += '<p>Your cart is empty.</p><div class="row2"><a class="btn" href="#books" id="ctgo">See the book</a><a class="btn ghost" href="#shop" id="ctgo2">Open the shop</a></div>';
   else {
     h += keys.map((k) => '<div class="line"><div style="display:flex;gap:10px;align-items:center;min-width:0"><img src="' + DDBOOK.thumb(k) + '" alt="" width="44" height="58" style="width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none"><span style="min-width:0"><b>' + eh(cat[k].name) + "</b><small>" + eh(cat[k].sub) + '</small></span></div><div><b>' + rs(cat[k].price) + (cat[k].dodo ? ' <small style="font-weight:600;opacity:.8">+ tax</small>' : '') + '</b> <button class="ib" style="color:var(--ink);border-color:var(--line);width:30px;height:30px;font-size:15px" type="button" data-drop="' + k + '" aria-label="Remove ' + eh(cat[k].name) + '">×</button></div></div>').join("");
