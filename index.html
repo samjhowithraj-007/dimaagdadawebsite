@@ -507,7 +507,7 @@ Object.assign(TITLES, { thanks: "Payment received \u00B7 Dimaag Dada", "my-produ
 
 const app = document.getElementById("app");
 (function(){   // Dodo sends the buyer back to /?thanks=<order id>(&payment_id=...): show the Payment received page
-  try { const q = new URLSearchParams(location.search), t = q.get("thanks") || q.get("order"); if (t && /^do_[0-9a-f-]{36}$/.test(t)) history.replaceState(null, "", location.pathname + "#thanks?order=" + t); } catch (e) {}
+  try { const q = new URLSearchParams(location.search), t = q.get("thanks") || q.get("order"); if (t && /^do_[0-9a-f-]{36}$/.test(t)) history.replaceState(null, "", location.pathname + "#thanks?order=" + t + (/^[a-z_]{3,20}$/i.test(q.get("status") || "") ? "&status=" + q.get("status").toLowerCase() : "")); } catch (e) {}
 })();
 const whenApi = fn => window.DDAPI ? fn(window.DDAPI) : setTimeout(() => whenApi(fn), 60);   // the account and cart script loads after this one
 const fmtDate = ms => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -520,6 +520,10 @@ function fileButtons(box, r, lbl){   // fresh links from the Worker: one button 
 }
 function loadThanks(){
   const box = document.getElementById("thx"), oid = hashArg("order"); if (!box) return;
+  if (/^(failed|cancelled|canceled)$/.test(hashArg("status"))) {   // Dodo sent the buyer back without a completed payment
+    const h = box.parentNode.querySelector("h1"); if (h) h.textContent = "Payment not completed"; document.title = "Payment not completed · Dimaag Dada";
+    box.innerHTML = '<p class="lead">Your payment was not completed.</p><p class="note">No book was added. Your cart is saved, so you can try again. If money left your account, Dodo emails a receipt or refunds it on its own; write to samjhowithraj@gmail.com if you need help.</p><p><a class="btn" href="#shop">Back to the Shop</a></p>'; return;
+  }
   whenApi(A => {
     let tries = 0;
     const eh2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -877,7 +881,7 @@ function hdr(){
 function openLogin(then, why){
   const d = $("logindlg"), b = $("loginbody"); let after = then;
   const frame = (inner) => { b.innerHTML = '<button class="x" type="button" id="lgx" aria-label="Close">×</button>' + inner; $("lgx").onclick = () => d.close(); };
-  const signedIn = () => { const e = L.get("ent", { club: false, own: [] }); const has = [e.club ? "Dada Club" : "", (e.own || []).includes("pack") ? "Club scene pack" : "", (e.own || []).includes("book") ? "Puzzle Book" : ""].filter(Boolean);
+  const signedIn = () => { const e = L.get("ent", { club: false, own: [] }); const has = [e.club ? "Dada Club" : "", (e.own || []).includes("pack") ? "Club scene pack" : "", (e.own || []).includes("reasoning") || (e.own || []).includes("book") ? "Logical Reasoning Made Simple" : "", (e.own || []).includes("jungle") ? "Dada’s Jungle Logic" : ""].filter(Boolean);
     frame('<h3 id="lg-t">Your account</h3><p>Signed in as <b>' + eh(mail() || "") + '</b></p><p>' + (has.length ? "You own: <b>" + eh(has.join(", ")) + "</b>." : "Nothing bought yet. Purchases will appear here.") + '</p><div class="row2"><button class="btn ghost" type="button" id="lgout">Log out</button><button class="btn" type="button" id="lgok">Done</button></div>');
     $("lgout").onclick = () => { const t = tok(); signOutLocal(); if (t) api("/auth/logout", { token: t }).catch(() => {}); hdr(); d.close(); }; $("lgok").onclick = () => d.close(); };
   const ask = (msg) => { frame((why === "checkout" ? '<p class="lgbanner" role="status">Log in or create your account to check out. Your cart is saved.</p>' : '') + '<h3 id="lg-t">Register or log in with your email</h3><p>Enter your email and we will send you a 6-digit code. No password needed. New here? Enter your email and we will create your account.</p><input id="lgem" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Email"><div class="row2"><button class="btn" type="button" id="lgsend">Send code</button></div><div class="err" id="lgerr" role="alert">' + (msg || "") + "</div>");
