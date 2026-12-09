@@ -277,7 +277,7 @@ footer .fine,footer .cols{font-size:14px}
 
 .mpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
 .mpcard{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:16px;display:grid;gap:8px;align-content:start}
-.mpcard h3{margin:0}.mpcard .btn{justify-self:start}.dlfiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mpcover{width:96px;height:auto;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.35);justify-self:start}.mpcard h3{margin:0}.mpcard .btn{justify-self:start}.dlfiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #thx .inc{margin:10px 0}
 #mp,#thx{padding-bottom:64px}
 .lgbanner{background:var(--yellow);color:#3c1f5c;border-radius:12px;padding:10px 14px;font-weight:800;margin:0 0 12px}
@@ -548,7 +548,7 @@ function loadMyProducts(){
       const foot = '<p class="note">Missing a product? Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Contact us</a></p>';
       if (!list.length) { box.innerHTML = '<p class="lead">No products from Dimaag Dada on this email yet</p><p class="note">Logged in as <b>' + eh2(em) + '</b>. Bought on another email? <a href="mailto:samjhowithraj@gmail.com?subject=My%20products">Contact us</a></p><p><a class="btn ghost" href="#shop">See the Shop</a></p>'; return; }
       const st = p => p.status === "active" ? (p.kind === "club" ? "Active" : "Paid") : p.status === "ending" ? "Ends on " + fmtDate(p.until) : p.status === "refunded" ? "Refunded" : "Ended";
-      box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>. Only purchases made with this email are shown.</p><div class="mpgrid">' + list.map(p => '<article class="mpcard"><h3>' + eh2(p.title) + '</h3><p class="note">' + fmtDate(p.date) + ' · ' + eh2(st(p)) + '</p>'
+      box.innerHTML = '<p class="who">Logged in as <b>' + eh2(em) + '</b>. Only purchases made with this email are shown.</p><div class="mpgrid">' + list.map(p => '<article class="mpcard">' + (p.kind === "book" && window.DDBOOK ? '<img class="mpcover" src="' + eh2(DDBOOK.thumb(p.item)) + '" alt="' + eh2(p.title) + ' cover" width="96" height="136" loading="lazy">' : "") + '<h3>' + eh2(p.title) + '</h3><p class="note">' + fmtDate(p.date) + ' · ' + eh2(st(p)) + '</p>'
         + (p.download ? '<button class="btn sm" type="button" data-dl="' + eh2(p.order_id) + '" data-item="' + eh2(p.item) + '">Download</button><div class="dlfiles" id="dl-' + eh2(p.order_id) + '-' + eh2(p.item) + '"></div>' : "")
         + (p.kind === "club" && p.status !== "ended" && p.status !== "refunded" ? '<a class="btn sm ghost" href="#scenes">Open the jigsaw scenes</a>' : "") + (p.kind === "pack" && p.status === "active" ? '<a class="btn sm ghost" href="#scenes">Open the jigsaw scenes</a>' : "")
         + (p.kind === "club" ? '<p class="note"><a href="#club">Dada Club details</a></p>' : "") + "</article>").join("") + "</div>" + foot;
